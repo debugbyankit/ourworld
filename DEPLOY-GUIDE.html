@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deploy Guide — Our Romantic Website 💕</title>
+<style>
+  :root {
+    --rose: #e8647a;
+    --rose-pale: #fdeef1;
+    --text: #1e293b;
+    --text-soft: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --success: #22c55e;
+    --warn: #f59e0b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f8fafc; color:var(--text); line-height:1.6; }
+  .hero { background:linear-gradient(135deg,#fdeef1,#fff5f9); padding:60px 20px 40px; text-align:center; border-bottom:1px solid var(--border); }
+  .hero h1 { font-size:2.2rem; font-weight:700; color:var(--rose); margin-bottom:10px; }
+  .hero p { font-size:1.05rem; color:var(--text-soft); max-width:600px; margin:0 auto; }
+  .hero .badges { display:flex; justify-content:center; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .badge { padding:6px 16px; border-radius:50px; font-size:0.8rem; font-weight:600; }
+  .badge-free { background:#dcfce7; color:#16a34a; }
+  .badge-easy { background:#dbeafe; color:#2563eb; }
+  .badge-time { background:var(--rose-pale); color:var(--rose); }
+
+  .container { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+
+  .overview { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:50px; }
+  .ov-card { background:white; border-radius:16px; padding:20px; text-align:center; border:1.5px solid var(--border); }
+  .ov-icon { font-size:2rem; margin-bottom:8px; }
+  .ov-title { font-weight:700; font-size:0.95rem; color:var(--text); }
+  .ov-sub { font-size:0.78rem; color:var(--text-soft); margin-top:4px; }
+  .ov-free { font-size:0.72rem; background:#dcfce7; color:#16a34a; padding:3px 10px; border-radius:50px; font-weight:600; display:inline-block; margin-top:8px; }
+
+  .arrow { text-align:center; font-size:1.5rem; color:var(--text-soft); margin:-8px 0; }
+
+  h2.step-title {
+    font-size:1.5rem; font-weight:700; color:var(--text);
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:20px;
+  }
+  .step-num {
+    width:36px; height:36px; border-radius:50%;
+    background:var(--rose); color:white;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.9rem; font-weight:700; flex-shrink:0;
+  }
+
+  .step-section { background:white; border-radius:20px; padding:30px; margin-bottom:24px; border:1.5px solid var(--border); }
+
+  .sub-step { margin-bottom:20px; }
+  .sub-step:last-child { margin-bottom:0; }
+  .sub-num { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--rose-pale); color:var(--rose); font-size:0.72rem; font-weight:700; text-align:center; line-height:22px; margin-right:8px; }
+  .sub-step h4 { display:inline; font-size:0.95rem; color:var(--text); }
+  .sub-step p { color:var(--text-soft); font-size:0.88rem; margin-top:6px; margin-left:30px; }
+
+  pre {
+    background:var(--code-bg); color:#e2e8f0;
+    border-radius:12px; padding:18px 20px;
+    font-size:0.85rem; overflow-x:auto;
+    margin:10px 0; line-height:1.6;
+  }
+  code { font-family:"Fira Code","Courier New",monospace; }
+  .inline-code { background:#f1f5f9; color:var(--rose); padding:2px 7px; border-radius:5px; font-size:0.85rem; font-family:monospace; }
+
+  .env-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.85rem; }
+  .env-table th { background:var(--rose-pale); color:var(--rose); padding:10px 14px; text-align:left; font-weight:600; }
+  .env-table td { padding:10px 14px; border-bottom:1px solid var(--border); }
+  .env-table tr:last-child td { border-bottom:none; }
+  .env-table .key { font-family:monospace; color:#7c3aed; font-size:0.82rem; }
+  .env-table .val { color:var(--text-soft); }
+  .env-table .req { color:var(--rose); font-size:0.72rem; font-weight:700; }
+
+  .callout { border-radius:12px; padding:14px 18px; margin:14px 0; font-size:0.87rem; display:flex; gap:10px; align-items:flex-start; }
+  .callout-info { background:#eff6ff; border-left:4px solid #3b82f6; color:#1e40af; }
+  .callout-warn { background:#fffbeb; border-left:4px solid var(--warn); color:#92400e; }
+  .callout-success { background:#f0fdf4; border-left:4px solid var(--success); color:#166534; }
+  .callout-icon { font-size:1rem; flex-shrink:0; margin-top:1px; }
+
+  .img-placeholder { background:#f1f5f9; border:2px dashed var(--border); border-radius:12px; padding:24px; text-align:center; color:var(--text-soft); font-size:0.85rem; margin:12px 0; }
+
+  .final-box { background:linear-gradient(135deg,#fdeef1,#fff5f9); border-radius:20px; padding:30px; text-align:center; border:1.5px solid rgba(232,100,122,0.2); margin-top:40px; }
+  .final-box h2 { color:var(--rose); margin-bottom:10px; font-size:1.5rem; }
+  .final-box p { color:var(--text-soft); font-size:0.92rem; line-height:1.7; }
+
+  .troubleshoot { margin-top:40px; }
+  .trouble-item { border-radius:12px; border:1.5px solid var(--border); margin-bottom:12px; overflow:hidden; }
+  .trouble-q { padding:14px 18px; background:white; font-weight:600; font-size:0.88rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .trouble-q:hover { background:#f8fafc; }
+  .trouble-a { padding:14px 18px; background:#f8fafc; font-size:0.85rem; color:var(--text-soft); border-top:1px solid var(--border); }
+
+  @media(max-width:600px) {
+    .overview { grid-template-columns:1fr; }
+    .hero h1 { font-size:1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>💕 Deploy Our Romantic Website</h1>
+  <p>Complete step-by-step guide to deploy using Railway (backend) + Vercel (frontend) + Neon (database)</p>
+  <div class="badges">
+    <span class="badge badge-free">100% Free Tier</span>
+    <span class="badge badge-easy">Beginner Friendly</span>
+    <span class="badge badge-time">⏱ ~20 minutes</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Overview -->
+  <div class="overview" style="margin-top:40px;">
+    <div class="ov-card">
+      <div class="ov-icon">🗄️</div>
+      <div class="ov-title">Neon</div>
+      <div class="ov-sub">PostgreSQL Database</div>
+      <div class="ov-free">Free — 500MB</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">🚂</div>
+      <div class="ov-title">Railway</div>
+      <div class="ov-sub">Node.js Backend + WebSocket</div>
+      <div class="ov-free">Free — $5 credit/month</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">▲</div>
+      <div class="ov-title">Vercel</div>
+      <div class="ov-sub">React Frontend</div>
+      <div class="ov-free">Free — Unlimited</div>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">ℹ️</span>
+    <div>Railway gives <strong>$5 free credit every month</strong> — enough to run this backend 24/7. Unlike Render free tier, <strong>Railway never sleeps</strong>. Your girlfriend won't see a slow first load.</div>
+  </div>
+
+  <!-- STEP 0: GitHub -->
+  <div class="step-section">
+    <h2 class="step-title"><span class="step-num">0</span> Push Code to GitHub First</h2>
+
+    <div class="sub-step">
+      <span class="sub-num">a</span><h4>Create a GitHub account</h4>
+      <p>Go to <strong>github.com</strong> → Sign up (free). Skip if you already have one.</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">b</span><h4>Create a new private repository</h4>
+      <p>Click the <strong>+</strong> icon → New repository → Name: <span class="inline-code">our-romantic-website</span> → Set to <strong>Private</strong> → Create repository</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">c</span><h4>Open terminal in your project folder and run:</h4>
+<pre><code>git init
+git add .
+git commit -m "first commit 💕"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/our-romantic-website.git
+git push -u origin main</code></pre>
+      <p>Replace <span class="inline-code">YOUR_USERNAME</span> with your GitHub username shown in the repo URL.</p>
+    </div>
+
+    <div class="callout callout-success">
+      <span class="callout-icon">✅</span>
+      <div>After this, refresh your GitHub repo page — you should see all your files there. Done!</div>
+    </div>
+  </div>
+
+  <!-- STEP 1: Neon -->
+  <div class="step-section">
+    <h2 class="step-title"><span class="step-num">1</span> Set Up Neon Database (Free PostgreSQL)</h2>
+
+    <div class="sub-step">
+      <span class="sub-num">a</span><h4>Go to neon.tech → Sign up with GitHub</h4>
+      <p>Using GitHub login is the fastest — one click and you're in.</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">b</span><h4>Create a new project</h4>
+      <p>Click <strong>New Project</strong> → fill in:</p>
+      <table class="env-table" style="margin-top:10px;">
+        <tr><td class="key">Project name</td><td class="val">romantic-db</td></tr>
+        <tr><td class="key">PostgreSQL version</td><td class="val">16 (latest)</td></tr>
+        <tr><td class="key">Region</td><td class="val">AWS — Asia Pacific (Singapore) — closest to India</td></tr>
+      </table>
+      <p>Click <strong>Create Project</strong></p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">c</span><h4>Copy your Connection String</h4>
+      <p>After creation, you'll see a popup with your connection string. It looks like:</p>
+<pre><code>postgresql://user:AbCdEfG123@ep-cool-dawn-123456.ap-southeast-1.aws.neon.tech/neondb?sslmode=require</code></pre>
+      <p><strong>Copy this and save it somewhere safe</strong> — you need it in the next step.</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div>If you close the popup, you can find it again at: Neon Dashboard → your project → <strong>Connection Details</strong> tab → copy the <strong>Connection string</strong>.</div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Railway -->
+  <div class="step-section">
+    <h2 class="step-title"><span class="step-num">2</span> Deploy Backend on Railway</h2>
+
+    <div class="sub-step">
+      <span class="sub-num">a</span><h4>Go to railway.app → Sign up with GitHub</h4>
+      <p>Click <strong>Login</strong> → <strong>Login with GitHub</strong> → Authorize Railway.</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">b</span><h4>Create a new project</h4>
+      <p>On the Railway dashboard, click <strong>New Project</strong> → <strong>Deploy from GitHub repo</strong></p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">c</span><h4>Connect your repository</h4>
+      <p>Click <strong>Configure GitHub App</strong> → select your <span class="inline-code">our-romantic-website</span> repo → click it to deploy.</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">d</span><h4>Set the Root Directory to backend</h4>
+      <p>Railway will try to deploy the whole repo. You need to tell it to use only the <span class="inline-code">backend</span> folder:</p>
+      <p>Click your service → <strong>Settings</strong> tab → scroll to <strong>Root Directory</strong> → type <span class="inline-code">backend</span> → press Enter</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">e</span><h4>Add all Environment Variables</h4>
+      <p>Click your service → <strong>Variables</strong> tab → click <strong>Raw Editor</strong> → paste all these at once:</p>
+<pre><code>DATABASE_URL=postgresql://user:password@ep-xxx.neon.tech/neondb?sslmode=require
+JWT_SECRET=make-this-very-long-random-abc123XYZ456def789
+PORT=5000
+NODE_ENV=production
+FRONTEND_URL=https://placeholder.vercel.app
+ADMIN_PASSWORD=YourStrongPasswordHere
+GIRLFRIEND_SECRET_NAME=parvini
+GIRLFRIEND_START_DATE=29/01/2026
+UPLOADS_PATH=/tmp/uploads</code></pre>
+
+      <div class="callout callout-warn" style="margin-top:10px;">
+        <span class="callout-icon">⚠️</span>
+        <div>Replace <strong>DATABASE_URL</strong> with your actual Neon connection string from Step 1c.<br>Replace <strong>ADMIN_PASSWORD</strong> with a strong password you'll remember.<br>Leave <strong>FRONTEND_URL</strong> as placeholder for now — you'll update it after Vercel deploy.</div>
+      </div>
+
+      <p style="margin-top:10px;">Click <strong>Update Variables</strong> — Railway will automatically redeploy.</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">f</span><h4>Set the Start Command</h4>
+      <p>Click <strong>Settings</strong> tab → scroll to <strong>Deploy</strong> section → set:</p>
+      <table class="env-table">
+        <tr><td class="key">Build Command</td><td class="val"><span class="inline-code">npm install</span></td></tr>
+        <tr><td class="key">Start Command</td><td class="val"><span class="inline-code">node src/index.js</span></td></tr>
+      </table>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">g</span><h4>Wait for deploy and get your URL</h4>
+      <p>Click <strong>Deployments</strong> tab → watch the logs. Look for:</p>
+<pre><code>💕 Romantic server running on port 5000</code></pre>
+      <p>Then click <strong>Settings</strong> → scroll to <strong>Networking</strong> → click <strong>Generate Domain</strong></p>
+      <p>You'll get a URL like: <span class="inline-code">https://romantic-backend-production.up.railway.app</span></p>
+      <p><strong>Copy this URL — you need it for Vercel.</strong></p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">h</span><h4>Push the database schema</h4>
+      <p>Click <strong>Settings</strong> → scroll down to find the <strong>Shell</strong> / <strong>Deploy command</strong> area. Or use Railway CLI.</p>
+      <p>The easiest way: Railway runs <span class="inline-code">npm install</span> which triggers <span class="inline-code">postinstall</span> → <span class="inline-code">prisma generate</span>. Then the <strong>build command</strong> runs <span class="inline-code">prisma db push</span> automatically.</p>
+
+      <div class="callout callout-success">
+        <span class="callout-icon">✅</span>
+        <div>Because we set <strong>Build Command</strong> to <span class="inline-code">npm install && npx prisma generate && npx prisma db push</span> in the <span class="inline-code">railway.toml</span> file, the database tables are created automatically on every deploy. No manual steps needed!</div>
+      </div>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">i</span><h4>Test your backend is live</h4>
+      <p>Open in browser: <span class="inline-code">https://YOUR-RAILWAY-URL/api/health</span></p>
+      <p>You should see: <span class="inline-code">{"status":"ok","time":"2026-..."}</span></p>
+    </div>
+  </div>
+
+  <!-- STEP 3: Vercel -->
+  <div class="step-section">
+    <h2 class="step-title"><span class="step-num">3</span> Deploy Frontend on Vercel</h2>
+
+    <div class="sub-step">
+      <span class="sub-num">a</span><h4>Go to vercel.com → Sign up with GitHub</h4>
+      <p>Click <strong>Sign Up</strong> → <strong>Continue with GitHub</strong> → Authorize Vercel.</p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">b</span><h4>Import your project</h4>
+      <p>Click <strong>Add New…</strong> → <strong>Project</strong> → find <span class="inline-code">our-romantic-website</span> → click <strong>Import</strong></p>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">c</span><h4>Configure the project settings</h4>
+      <p>Fill in exactly:</p>
+      <table class="env-table">
+        <tr><th>Setting</th><th>Value</th></tr>
+        <tr><td class="key">Framework Preset</td><td class="val">Vite</td></tr>
+        <tr><td class="key">Root Directory</td><td class="val"><span class="inline-code">frontend</span> ← very important!</td></tr>
+        <tr><td class="key">Build Command</td><td class="val"><span class="inline-code">npm run build</span></td></tr>
+        <tr><td class="key">Output Directory</td><td class="val"><span class="inline-code">dist</span></td></tr>
+      </table>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">d</span><h4>Add Environment Variables</h4>
+      <p>Expand the <strong>Environment Variables</strong> section and add:</p>
+      <table class="env-table">
+        <tr><th>Name</th><th>Value</th><th></th></tr>
+        <tr>
+          <td class="key">VITE_API_URL</td>
+          <td class="val"><span class="inline-code">https://YOUR-RAILWAY-URL.up.railway.app</span></td>
+          <td class="req">REQUIRED</td>
+        </tr>
+        <tr>
+          <td class="key">VITE_WS_URL</td>
+          <td class="val"><span class="inline-code">wss://YOUR-RAILWAY-URL.up.railway.app</span></td>
+          <td class="req">REQUIRED</td>
+        </tr>
+      </table>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div>
+          <strong>VITE_API_URL</strong> starts with <span class="inline-code">https://</span><br>
+          <strong>VITE_WS_URL</strong> starts with <span class="inline-code">wss://</span> (not https!) — this is for WebSocket (chat + calls)<br>
+          Both use the same Railway domain, just different prefixes.
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">e</span><h4>Click Deploy!</h4>
+      <p>Wait 2–3 minutes. Vercel will build your React app and give you a URL like:</p>
+      <p><span class="inline-code">https://our-romantic-website.vercel.app</span></p>
+      <p><strong>Copy this URL.</strong></p>
+    </div>
+  </div>
+
+  <!-- STEP 4: Connect -->
+  <div class="step-section">
+    <h2 class="step-title"><span class="step-num">4</span> Connect Frontend URL to Backend (CORS)</h2>
+
+    <p style="color:var(--text-soft); margin-bottom:16px;">Now that you have your Vercel URL, you need to update Railway so it allows requests from your frontend.</p>
+
+    <div class="sub-step">
+      <span class="sub-num">a</span><h4>Go to Railway → your service → Variables tab</h4>
+    </div>
+
+    <div class="sub-step">
+      <span class="sub-num">b</span><h4>Update FRONTEND_URL</h4>
+      <p>Find <span class="inline-code">FRONTEND_URL</span> → click Edit → change the value from <span class="inline-code">https://placeholder.vercel.app</span> to your actual Vercel URL:</p>
+<pre><code>FRONTEND_URL=https://our-romantic-website.vercel.app</code></pre>
+      <p>Click <strong>Update Variables</strong> — Railway redeploys automatically in ~30 seconds.</p>
+    </div>
+
+    <div class="callout callout-success">
+      <span class="callout-icon">✅</span>
+      <div>That's it! Your app is now fully deployed and connected.</div>
+    </div>
+  </div>
+
+  <!-- STEP 5: Test -->
+  <div class="step-section">
+    <h2 class="step-title"><span class="step-num">5</span> Test Everything Works</h2>
+
+    <div class="sub-step">
+      <span class="sub-num">1</span><h4>Open your Vercel URL in browser</h4>
+      <p>You should see the beautiful login page with floating hearts 💕</p>
+    </div>
+    <div class="sub-step">
+      <span class="sub-num">2</span><h4>Test girlfriend login</h4>
+      <p>Enter: Name = <span class="inline-code">parvini</span> | Date = <span class="inline-code">29/01/2026</span></p>
+    </div>
+    <div class="sub-step">
+      <span class="sub-num">3</span><h4>Test admin login</h4>
+      <p>Go to <span class="inline-code">your-url.vercel.app/admin/login</span> → enter your <span class="inline-code">ADMIN_PASSWORD</span></p>
+    </div>
+    <div class="sub-step">
+      <span class="sub-num">4</span><h4>Post your first message</h4>
+      <p>Admin Panel → Messages → New Message → write something romantic → Post 💌</p>
+    </div>
+    <div class="sub-step">
+      <span class="sub-num">5</span><h4>Test real-time chat</h4>
+      <p>Open two browser tabs — one logged in as admin, one as girlfriend → send messages → they should appear instantly!</p>
+    </div>
+    <div class="sub-step">
+      <span class="sub-num">6</span><h4>Test on mobile</h4>
+      <p>Open your Vercel URL on your phone — everything should look great on mobile too.</p>
+    </div>
+  </div>
+
+  <!-- Troubleshooting -->
+  <div class="troubleshoot">
+    <h2 style="font-size:1.3rem; margin-bottom:16px;">🔧 Common Problems & Fixes</h2>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ Railway deploy fails with "Module not found"</div>
+      <div class="trouble-a">Make sure <strong>Root Directory</strong> is set to <span class="inline-code">backend</span> in Railway Settings. Without this, Railway tries to run from the root folder and fails.</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ "Invalid DATABASE_URL" error in Railway logs</div>
+      <div class="trouble-a">Copy the connection string again from Neon → make sure it starts with <span class="inline-code">postgresql://</span> (not <span class="inline-code">postgres://</span>) and ends with <span class="inline-code">?sslmode=require</span>.</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ Vercel shows blank page after deploy</div>
+      <div class="trouble-a">Check that <strong>Root Directory</strong> in Vercel is set to <span class="inline-code">frontend</span>. If it's blank, Vercel tries to build from root and finds no React app.</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ Login works but data doesn't load / API errors</div>
+      <div class="trouble-a">Open browser DevTools → Console tab → look for CORS errors. If you see them: go to Railway → Variables → make sure <span class="inline-code">FRONTEND_URL</span> exactly matches your Vercel URL (no trailing slash, correct https://).</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ Chat is not real-time / WebSocket fails</div>
+      <div class="trouble-a">Make sure <span class="inline-code">VITE_WS_URL</span> in Vercel starts with <span class="inline-code">wss://</span> (not <span class="inline-code">ws://</span> or <span class="inline-code">https://</span>). Railway provides HTTPS automatically so you need the secure WebSocket prefix.</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ Page refresh gives 404 on Vercel</div>
+      <div class="trouble-a">The <span class="inline-code">vercel.json</span> file in the frontend folder fixes this. Make sure it's in your commit. It should contain the rewrite rule for React Router.</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">❌ Uploaded images/videos disappear after redeploy</div>
+      <div class="trouble-a">Railway's file system is ephemeral — files stored in <span class="inline-code">/tmp</span> are cleared on redeploy. For permanent storage, set up Cloudinary (free 25GB) — see CLOUDINARY.md in your project folder.</div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-q">💰 Railway says I've exceeded free credits</div>
+      <div class="trouble-a">Railway gives $5 free per month which should cover ~500 hours of runtime. If you exceed this, add a card (you won't be charged unless you upgrade). Alternatively, use Render.com free tier — it sleeps after 15 min but is completely free.</div>
+    </div>
+  </div>
+
+  <!-- Final box -->
+  <div class="final-box">
+    <h2>🎉 You're Live!</h2>
+    <p>
+      Your romantic website is now running 24/7 on the internet.<br><br>
+      Share the Vercel URL with her 💕<br><br>
+      <em>"I made something special for you. Open this link and enter your secret name and the date we started. 🤍"</em><br><br>
+      She'll figure it out 😊<br><br>
+      <strong>Admin Panel:</strong> <span style="font-family:monospace;">your-vercel-url.vercel.app/admin/login</span>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

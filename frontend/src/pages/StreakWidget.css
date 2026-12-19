@@ -1,0 +1,89 @@
+.streak-widget {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 1.5px solid rgba(232, 100, 122, 0.15);
+    transition: all 0.25s;
+    background: white;
+    box-shadow: var(--shadow-soft);
+    text-decoration: none !important;
+    gap: 12px;
+}
+
+.streak-widget.sw-done {
+    background: linear-gradient(135deg, var(--rose-pale), white);
+    border-color: rgba(232, 100, 122, 0.25);
+}
+
+.streak-widget.sw-pending {
+    background: white;
+}
+
+.streak-widget:not(.sw-admin):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-rose);
+    border-color: rgba(232, 100, 122, 0.35);
+}
+
+.sw-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sw-fire {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    animation: heartbeat 2.5s ease-in-out infinite;
+}
+
+.sw-streak {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.sw-sub {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.sw-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sw-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e2e8f0;
+}
+
+.sw-dot.sw-dot-done {
+    background: var(--rose);
+}
+
+.sw-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.sw-lastseen {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-style: italic;
+  white-space: nowrap;
+}

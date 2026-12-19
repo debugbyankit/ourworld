@@ -1,0 +1,109 @@
+/* ── Floating items ────────────────────────────────────────── */
+.bt-floats {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bt-float-item {
+  position: absolute;
+  bottom: -40px;
+  animation: btFloat linear infinite;
+  user-select: none;
+}
+
+@keyframes btFloat {
+  0%   { transform: translateY(0) rotate(0deg) scale(1);    opacity: 0;   }
+  5%   { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-105vh) rotate(25deg) scale(0.8); opacity: 0; }
+}
+
+/* ── String lights ─────────────────────────────────────────── */
+.bt-lights {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 12px;
+  pointer-events: none;
+  z-index: 99;
+  height: 28px;
+}
+
+.bt-lights::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0; right: 0;
+  height: 1.5px;
+  background: rgba(255,255,255,0.15);
+}
+
+.bt-light {
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  animation: btGlow 1.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 6px currentColor;
+}
+
+@keyframes btGlow {
+  from { opacity: 0.5; transform: scale(0.9); }
+  to   { opacity: 1;   transform: scale(1.1); }
+}
+
+/* ── Bottom candles ────────────────────────────────────────── */
+.bt-candles {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bt-candle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: btCandleWave 3s ease-in-out infinite;
+}
+
+@keyframes btCandleWave {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+.bt-candle-body {
+  width: 10px;
+  height: 36px;
+  border-radius: 3px 3px 2px 2px;
+  opacity: 0.7;
+}
+
+.bt-candle-flame {
+  font-size: 0.9rem;
+  margin-bottom: -2px;
+  animation: btFlame 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes btFlame {
+  from { transform: scale(1) rotate(-3deg); }
+  to   { transform: scale(1.15) rotate(3deg); }
+}
+
+/* ── Mobile — fewer items ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .bt-candles { padding: 0 16px; }
+  .bt-lights  { gap: 0; }
+}

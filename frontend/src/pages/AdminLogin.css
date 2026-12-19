@@ -1,0 +1,215 @@
+/* ==========================================================
+   AdminLogin.css: Minimal Monochrome (always dark)
+   Same class names as before. Needs index.css loaded first
+   for fonts, --ease and the .btn base styles.
+   The admin screen stays dark in both themes, so it reads as
+   a separate, more serious area. Colours are fixed on purpose.
+   ========================================================== */
+
+@keyframes adminCardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes adminGlow {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, 0) scale(1); }
+  50%      { opacity: 0.8; transform: translate(-50%, 0) scale(1.1); }
+}
+
+.admin-login-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* Faint dot grid */
+.admin-login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Soft light from above */
+.admin-login-page::after {
+  content: "";
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.1), transparent 70%);
+  filter: blur(40px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: adminGlow 8s ease-in-out infinite;
+}
+
+.admin-login-card {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 20px;
+  padding: 40px 36px;
+  color: #e5e5e5;
+  text-align: center;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: adminCardIn 0.8s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.admin-icon {
+  width: 56px;
+  height: 56px;
+  background: #fafafa;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0a0a;
+  margin: 0 auto 22px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(255, 255, 255, 0.08);
+  transition: transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.admin-login-card:hover .admin-icon { transform: rotate(-6deg) scale(1.05); }
+
+.admin-login-card h2 {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #fafafa;
+  margin-bottom: 8px;
+}
+
+.admin-login-card p {
+  font-size: 0.88rem;
+  color: #a3a3a3;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* Inputs: fixed dark colours so they never flip with the site theme */
+.admin-login-card input {
+  background: #0a0a0a;
+  border: 1px solid #2e2e2e;
+  color: #fafafa;
+  -webkit-text-fill-color: #fafafa;
+  caret-color: #fafafa;
+}
+
+.admin-login-card input::placeholder {
+  color: #737373;
+  -webkit-text-fill-color: #737373;
+}
+
+.admin-login-card input:hover {
+  border-color: #404040;
+}
+
+.admin-login-card input:focus {
+  border-color: #fafafa;
+  background: #0a0a0a;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.admin-login-card input:-webkit-autofill,
+.admin-login-card input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fafafa !important;
+  -webkit-box-shadow: 0 0 0 1000px #0a0a0a inset !important;
+}
+
+.admin-login-card label {
+  color: #a3a3a3;
+  text-align: left;
+}
+
+/* Lets the show/hide password button sit inside the field */
+.admin-login-card .form-group { position: relative; }
+
+.show-pw-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  background: none;
+  border: none;
+  color: #737373;
+  cursor: pointer;
+  transition: color 0.25s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.show-pw-btn:hover { color: #fafafa; }
+.show-pw-btn:active { transform: scale(0.88); }
+
+/* White button on the dark card */
+.admin-login-card .btn-primary {
+  background: #fafafa;
+  color: #0a0a0a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(255, 255, 255, 0.08);
+}
+
+.admin-login-card .btn-primary:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(255, 255, 255, 0.16);
+}
+
+.admin-login-card .btn-primary:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 3px;
+}
+
+.admin-login-card .btn-primary .spinner {
+  border-color: #0a0a0a;
+  border-top-color: transparent;
+}
+
+.back-link {
+  position: relative;
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: #737373;
+  text-decoration: none;
+  transition: color 0.25s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Underline draws in on hover */
+.back-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.back-link:hover { color: #fafafa; }
+.back-link:hover::after { transform: scaleX(1); }
+
+@media (max-width: 480px) {
+  .admin-login-card { padding: 32px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-page::after,
+  .admin-login-card {
+    animation: none !important;
+  }
+}

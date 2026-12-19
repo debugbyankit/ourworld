@@ -1,0 +1,282 @@
+/* ==========================================================
+   Diary.css: Minimal Monochrome
+   Same class names as before. Needs index.css loaded first.
+   ========================================================== */
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.diary-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% -10%, var(--surface-2), transparent),
+    var(--bg);
+  position: relative;
+  z-index: 1;
+}
+
+.diary-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 88px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.7s var(--ease) both;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 8px 0 6px;
+}
+
+.page-subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* FORM */
+.diary-form {
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeInUp 0.5s var(--ease) both;
+}
+
+.diary-form h3 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.mood-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mood-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease),
+    color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.mood-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.mood-btn:active { transform: scale(0.95); }
+
+.mood-btn.selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ENTRIES */
+.diary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diary-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+  animation: cardIn 0.6s var(--ease) both;
+}
+
+.diary-card:nth-child(1) { animation-delay: 0.04s; }
+.diary-card:nth-child(2) { animation-delay: 0.1s; }
+.diary-card:nth-child(3) { animation-delay: 0.16s; }
+.diary-card:nth-child(4) { animation-delay: 0.22s; }
+.diary-card:nth-child(5) { animation-delay: 0.28s; }
+
+.diary-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.diary-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.diary-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mood-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.diary-date {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.diary-actions {
+  display: flex;
+  gap: 6px;
+  /* Quietly fade in on desktop hover; always visible on touch */
+  opacity: 0.55;
+  transition: opacity 0.25s var(--ease);
+}
+
+.diary-card:hover .diary-actions,
+.diary-card:focus-within .diary-actions { opacity: 1; }
+
+@media (hover: none) {
+  .diary-actions { opacity: 1; }
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.icon-btn:active { transform: scale(0.92); }
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Delete keeps a red cue; confirm/save goes solid black */
+.icon-btn.red:hover {
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.icon-btn.green:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.diary-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.diary-body {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+.diary-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s var(--ease) both;
+}
+
+/* Shared with Home.css: kept identical in spirit so either order works */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-state p {
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+  .diary-inner { padding: 32px 16px 72px; }
+  .diary-form { padding: 22px 18px; }
+  .diary-card { padding: 20px 18px; }
+  .diary-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header,
+  .diary-form,
+  .diary-card,
+  .diary-edit {
+    animation: none !important;
+  }
+}

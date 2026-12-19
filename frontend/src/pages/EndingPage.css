@@ -1,0 +1,404 @@
+/* ── Petals ────────────────────────────────────────────────── */
+.ep-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ep-petal {
+  position: absolute;
+  bottom: -20px;
+  background: radial-gradient(circle, #f9a8d4, #fce7f3);
+  border-radius: 50% 0 50% 0;
+  animation: petalFloat linear infinite;
+}
+
+@keyframes petalFloat {
+  0%   { transform: translateY(0) rotate(0deg)   translateX(0);    opacity: 0;   }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-110vh) rotate(720deg) translateX(40px); opacity: 0; }
+}
+
+/* ── Warning ───────────────────────────────────────────────── */
+.ep-warning {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.ep-warning-box {
+  background: var(--bg-surface);
+  border-radius: 24px;
+  padding: 36px 32px;
+  width: min(480px, 100%);
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.4s ease;
+}
+
+.ep-warning-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.ep-warning-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.ep-warning-desc {
+  font-size: 0.88rem;
+  color: white;
+  line-height: 1.7;
+}
+
+.ep-confirm-input {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
+  font-family: var(--font-body);
+  transition: border-color 0.2s;
+}
+
+.ep-confirm-input:focus {
+  border-color: var(--rose-light);
+}
+
+.ep-shake {
+  animation: shake 0.4s ease;
+  border-color: #ef4444 !important;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-6px); }
+  80%      { transform: translateX(6px); }
+}
+
+.ep-warning-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.ep-cancel-btn {
+  padding: 11px 24px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: white;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-body);
+}
+
+.ep-cancel-btn:hover {
+  background: var(--bg-elevated);
+}
+
+.ep-confirm-btn {
+  padding: 11px 24px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: white;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  opacity: 1;
+}
+
+.ep-confirm-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── Video ─────────────────────────────────────────────────── */
+.ep-video-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ep-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ep-video-fade {
+  position: absolute;
+  inset: 0;
+  background: black;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.ep-video-placeholder {
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.ep-skip-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.5);
+  color: rgba(255,255,255,0.6);
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.ep-skip-btn:hover {
+  background: rgba(0,0,0,0.8);
+  color: white;
+}
+
+/* ── Letter page ───────────────────────────────────────────── */
+.ep-letter-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg,
+    #fdf8f4 0%,
+    #fdf4f0 40%,
+    #fdf8f4 100%
+  );
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+[data-theme="dark"] .ep-letter-page {
+  background: linear-gradient(180deg,
+    #0f0a0d 0%,
+    #140c10 40%,
+    #0f0a0d 100%
+  );
+}
+
+.ep-letter-inner {
+  max-width: 620px;
+  width: 100%;
+  padding: 60px 24px 100px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ep-letter-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ep-letter-rose {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  animation: heartbeat 3s ease-in-out infinite;
+}
+
+.ep-letter-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.ep-letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.ep-para {
+  font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+  line-height: 1.9;
+  color: var(--text-soft);
+  animation: fadeInUp 0.6s ease both;
+  white-space: pre-line;
+}
+
+.ep-para-name {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 400;
+  color: var(--rose);
+  font-style: italic;
+}
+
+.ep-para-sig {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+
+.ep-read-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.ep-read-btn:hover {
+  border-color: var(--rose-light);
+  color: var(--rose);
+}
+
+.ep-final-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  animation: fadeIn 0.6s ease;
+}
+
+.ep-final-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.ep-close-forever {
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: white;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(201,68,90,0.3);
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.ep-close-forever:hover { transform: translateY(-2px); }
+
+/* ── Closed screen ─────────────────────────────────────────── */
+.ep-closed {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.ep-closed-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 1s ease;
+}
+
+.ep-closed-icon { font-size: 3rem; }
+
+.ep-closed-text {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 300;
+  color: var(--text);
+  font-style: italic;
+}
+
+.ep-closed-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ── Trigger button on home ────────────────────────────────── */
+.ep-trigger-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.ep-trigger-btn {
+  padding: 9px 22px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+}
+
+.ep-trigger-btn:hover {
+  border-color: var(--rose-light);
+  color: var(--rose);
+  background: var(--rose-pale);
+}
+
+.ep-trigger-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ── Mobile ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .ep-letter-inner { padding: 40px 18px 80px; }
+  .ep-warning-box  { padding: 28px 20px; }
+}

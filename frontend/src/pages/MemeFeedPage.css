@@ -1,0 +1,212 @@
+.meme-page {
+  min-height: 100vh;
+  background: var(--bg-main);
+}
+
+.meme-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px 16px 100px;
+}
+
+.meme-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.meme-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.meme-sub {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.meme-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: var(--bg-surface);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+}
+
+.meme-tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-body);
+}
+
+.meme-tab.active {
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: white;
+}
+
+/* ── Feed ──────────────────────────────────────────────────── */
+.meme-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.meme-card {
+  background: var(--bg-surface);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.meme-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 10px 16px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meme-media { width: 100%; }
+
+.meme-img {
+  width: 100%;
+  display: block;
+  max-height: 500px;
+  object-fit: contain;
+  background: var(--bg-elevated);
+}
+
+.meme-video-wrap {
+  position: relative;
+  cursor: pointer;
+  background: #000;
+}
+
+.meme-video {
+  width: 100%;
+  max-height: 500px;
+  display: block;
+}
+
+.meme-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+}
+
+.meme-caption {
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.meme-actions {
+  padding: 8px 12px 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.meme-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-body);
+}
+
+.meme-like.liked {
+  color: var(--rose);
+  border-color: var(--rose-light);
+  background: var(--rose-pale);
+}
+
+/* ── Reddit toolbar ────────────────────────────────────────── */
+.reddit-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reddit-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.reddit-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-body);
+}
+
+.reddit-reset-btn:hover {
+  border-color: var(--rose-light);
+  color: var(--rose);
+}
+
+/* ── Loader / empty / done ─────────────────────────────────── */
+.meme-loading, .meme-empty, .meme-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.meme-spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--rose-pale);
+  border-top-color: var(--rose);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.meme-done {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}

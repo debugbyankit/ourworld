@@ -1,0 +1,123 @@
+.tc-page { min-height: 100vh; background: var(--bg-main); }
+
+.tc-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px 100px;
+}
+
+.tc-header { text-align: center; margin-bottom: 32px; }
+
+.tc-tag {
+  display: inline-block;
+  background: var(--rose-pale);
+  color: var(--rose);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+
+.tc-title-main {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.tc-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.tc-list { display: flex; flex-direction: column; gap: 12px; }
+
+.tc-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.tc-locked { opacity: 0.7; }
+.tc-unlocked { border-color: rgba(232,100,122,0.25); }
+.tc-unlocked:hover { box-shadow: var(--shadow-rose); }
+
+.tc-card-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tc-locked .tc-card-header { cursor: default; }
+
+.tc-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--rose-pale);
+  color: var(--rose);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.tc-info { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.tc-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+
+.tc-countdown {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.tc-unlocked-label {
+  font-size: 0.78rem;
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.tc-content {
+  padding: 0 18px 20px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 16px;
+}
+
+.tc-image {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+.tc-text {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+  white-space: pre-line;
+}
+
+.tc-loading, .tc-empty {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 14px;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.tc-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--rose-pale);
+  border-top-color: var(--rose);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}

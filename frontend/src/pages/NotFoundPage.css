@@ -1,0 +1,66 @@
+.nf-page {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #202124;
+  padding: 20px;
+}
+
+.nf-box {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 600px;
+}
+
+.nf-code {
+  font-size: 4.5rem;
+  font-weight: 300;
+  color: #dadce0;
+  letter-spacing: -2px;
+  flex-shrink: 0;
+}
+
+.nf-divider {
+  width: 1px;
+  height: 72px;
+  background: #dadce0;
+  flex-shrink: 0;
+}
+
+.nf-title {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #202124;
+  margin-bottom: 8px;
+}
+
+.nf-sub {
+  font-size: 0.88rem;
+  color: #5f6368;
+  margin-bottom: 6px;
+}
+
+.nf-detail {
+  font-size: 0.78rem;
+  color: #9aa0a6;
+  font-family: monospace;
+}
+
+.nf-footer {
+  margin-top: 40px;
+  font-size: 0.72rem;
+  color: #bdc1c6;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 480px) {
+  .nf-box { flex-direction: column; gap: 16px; text-align: center; }
+  .nf-divider { width: 60px; height: 1px; }
+  .nf-code { font-size: 3rem; }
+}

@@ -1,0 +1,214 @@
+/* ==========================================================
+   Login.css: Minimal Monochrome
+   Same class names as before. Needs index.css loaded first.
+   ========================================================== */
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(30px, -24px) scale(1.08); }
+}
+
+@keyframes orbDriftCenter {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-46%, -54%) scale(1.12); }
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  background: var(--bg);
+}
+
+.login-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Soft greyscale light blobs */
+.login-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--border-strong), transparent 70%);
+  top: -150px;
+  right: -100px;
+  animation: orbDrift 16s ease-in-out infinite;
+}
+
+.orb2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--border), transparent 70%);
+  bottom: -100px;
+  left: -50px;
+  animation: orbDrift 20s ease-in-out infinite reverse;
+}
+
+.orb3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--border-strong), transparent 70%);
+  top: 50%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  animation: orbDriftCenter 24s ease-in-out infinite;
+}
+
+.login-card {
+  width: min(460px, 100%);
+  border-radius: 28px;
+  padding: 48px 40px;
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-hover);
+  animation: fadeInUp 0.8s var(--ease) both;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 36px 24px;
+  }
+}
+
+.login-heart-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  margin: 0 auto 24px;
+  box-shadow: 0 0 0 8px var(--surface-2), 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: heartbeat 3s ease-in-out infinite;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Form content fades in one after another */
+.login-form > * {
+  animation: fadeInUp 0.6s var(--ease) both;
+}
+.login-form > *:nth-child(1) { animation-delay: 0.15s; }
+.login-form > *:nth-child(2) { animation-delay: 0.22s; }
+.login-form > *:nth-child(3) { animation-delay: 0.29s; }
+.login-form > *:nth-child(4) { animation-delay: 0.36s; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.login-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 14px;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+/* Inherits the button's text colour, so it works on black or white buttons */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.admin-link {
+  position: relative;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+
+/* Underline that draws in on hover */
+.admin-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.admin-link:hover {
+  color: var(--ink);
+}
+
+.admin-link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-orb,
+  .login-card,
+  .login-heart-icon,
+  .login-form > * {
+    animation: none !important;
+  }
+}

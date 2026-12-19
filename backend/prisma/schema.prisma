@@ -1,0 +1,406 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model User {
+  id           String        @id @default(cuid())
+  role         String        @default("girlfriend")
+  createdAt    DateTime      @default(now())
+  chatMessages ChatMessage[]
+  diaryEntries DiaryEntry[]
+  loveNotes    LoveNote[]
+  messages     Message[]
+  lastSeenAt DateTime?
+  moodEntries  MoodEntry[]
+}
+
+model TimeCapsule {
+  id          String    @id @default(cuid())
+  title       String
+  content     String?
+  voiceUrl    String?
+  imageUrl    String?
+  unlockAt    DateTime
+  unlocked    Boolean   @default(false)
+  seenAt      DateTime?
+  createdAt   DateTime  @default(now())
+}
+model CuratedMeme {
+  id        String   @id @default(cuid())
+  type      String   // "image" | "video"
+  url       String
+  caption   String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+model Message {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  date      DateTime @default(now())
+  imageUrl String?
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+model DiaryEntry {
+  id        String   @id @default(cuid())
+  title     String?
+  content   String
+  mood      String?
+  date      DateTime @default(now())
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+model Song {
+  id       String   @id @default(cuid())
+  title    String
+  artist   String?
+  url      String
+  coverUrl String?
+  addedAt  DateTime @default(now())
+}
+
+
+
+model Memory {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String?
+  date        DateTime
+  createdAt   DateTime @default(now())
+}
+
+model Theme {
+  id           String   @id @default(cuid())
+  name         String
+  isActive     Boolean  @default(false)
+  primaryColor String
+  bgGradient   String
+  accentColor  String
+  createdAt    DateTime @default(now())
+}
+
+model ChatMessage {
+  id         String            @id @default(cuid())
+  content    String?
+  mediaUrl   String?
+  mediaType  String?
+  msgType    String            @default("text")
+  senderId   String
+  senderRole String
+  seen       Boolean           @default(false)
+  seenAt     DateTime?
+  deleted    Boolean           @default(false)
+  replyToId  String?
+  createdAt  DateTime          @default(now())
+  editedAt   DateTime?
+  replyTo    ChatMessage?      @relation("replies", fields: [replyToId], references: [id])
+  replies    ChatMessage[]     @relation("replies")
+  sender     User              @relation(fields: [senderId], references: [id])
+  reactions  MessageReaction[]
+}
+
+model MessageReaction {
+  id        String      @id @default(cuid())
+  emoji     String
+  senderId  String
+  messageId String
+  createdAt DateTime    @default(now())
+  message   ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, messageId])
+}
+
+model CallLog {
+  id         String    @id @default(cuid())
+  callerId   String
+  callerRole String
+  type       String
+  status     String
+  duration   Int?
+  startedAt  DateTime  @default(now())
+  endedAt    DateTime?
+}
+
+model LoveNote {
+  id          String    @id @default(cuid())
+  content     String
+  scheduledAt DateTime?
+  sent        Boolean   @default(false)
+  authorId    String
+  createdAt   DateTime  @default(now())
+  author      User      @relation(fields: [authorId], references: [id])
+}
+
+model BucketListItem {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  emoji       String?
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  addedBy     String
+  createdAt   DateTime  @default(now())
+}
+
+model MoodEntry {
+  id     String   @id @default(cuid())
+  mood   String
+  note   String?
+  userId String
+  date   DateTime @default(now())
+  user   User     @relation(fields: [userId], references: [id])
+}
+
+model SiteSettings {
+  id          String   @id @default(cuid())
+  coupleNames String   @default("You & Me")
+  startDate   DateTime @default(now())
+  heroMessage String   @default("Every moment with you is a treasure.")
+  showTimer   Boolean  @default(true)
+  siteVisible Boolean  @default(true)   // ← ADD THIS LINE
+  showLoveAnimation Boolean @default(false)
+  showChandRaat Boolean @default(false)
+  showDecision Boolean @default(false)
+  websiteEnded Boolean @default(false)
+  showBirthday Boolean @default(false)
+  websiteDeleted Boolean @default(false)
+  adminLoginCount Int @default(0)
+  chandRaatMsg  String?
+
+}
+
+model AdminDiary {
+  id        String   @id @default(cuid())
+  date      DateTime @unique
+  content   String
+  mood      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Wishlist {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String?
+  price       String?
+  url         String?
+  gifted      Boolean  @default(false)
+  addedBy     String
+  createdAt   DateTime @default(now())
+}
+
+model Book {
+  id           Int      @id @default(autoincrement())
+  title        String
+  author       String?
+  genre        String   @default("Other")
+  coverUrl     String?
+  fileUrl      String?
+  description  String?
+  content      String?
+  readProgress Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+
+model Subject {
+  id          String    @id @default(cuid())
+  name        String
+  code        String?
+  description String?
+  icon        String?
+  color       String    @default("#e8647a")
+  bgColor     String    @default("#fdeef1")
+  order       Int       @default(0)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  chapters    Chapter[]
+  sessions    StudySession[]
+}
+
+model Chapter {
+  id          String    @id @default(cuid())
+  subjectId   String
+  subject     Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+
+  topics      Topic[]
+}
+
+model Topic {
+  id            String    @id @default(cuid())
+  chapterId     String
+  chapter       Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title         String
+  order         Int       @default(0)
+  isImportant   Boolean   @default(false)
+  romanticNote  String?
+  createdAt     DateTime  @default(now())
+
+  contents      StudyContent[]
+  questions     PracticeQuestion[]
+  progresses    TopicProgress[]
+  bookmarks     Bookmark[]
+  highlights    Highlight[]
+}
+
+model StudyContent {
+  id          String    @id @default(cuid())
+  topicId     String
+  topic       Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  type        String    // "notes" | "pdf"
+  title       String
+  body        String?   // for typed notes (markdown supported)
+  fileUrl     String?   // for PDF — github raw URL or hosted link
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+
+  highlights  Highlight[]
+}
+
+model PracticeQuestion {
+  id          String    @id @default(cuid())
+  topicId     String
+  topic       Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  type        String    // "mcq" | "long"
+  question    String
+  options     String?   // JSON string for MCQ: ["A","B","C","D"]
+  answer      String
+  explanation String?
+  marks       Int?      @default(2)
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+model TopicProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  status    String   // "reading" | "done" | "revisit"
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  @@unique([userId, topicId])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, topicId])
+}
+
+model Highlight {
+  id            String       @id @default(cuid())
+  userId        String
+  contentId     String
+  content       StudyContent @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  topicId       String
+  topic         Topic        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  selectedText  String
+  color         String       @default("#ffd54f")
+  createdAt     DateTime     @default(now())
+}
+
+model StudySession {
+  id          String   @id @default(cuid())
+  userId      String
+  subjectId   String?
+  subject     Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  duration    Int      // minutes
+  sessionType String   @default("custom") // "pomodoro" | "custom"
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+}
+
+model PeriodCycle {
+  id          String   @id @default(cuid())
+  userId      String
+  startDate   DateTime
+  endDate     DateTime?
+  periodLength Int?
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model PeriodDay {
+  id        String   @id @default(cuid())
+  userId    String
+  date      DateTime
+  flow      String?  // "light" | "medium" | "heavy" | "spotting"
+  mood      String?  // "happy" | "sad" | "irritated" | "anxious" | "loved" | "tired" | "okay"
+  symptoms  String?  // JSON array stored as string
+  energy    Int?     // 1-5
+  notes     String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date])
+}
+
+model PeriodSettings {
+  id            String  @id @default(cuid())
+  userId        String  @unique
+  cycleLength   Int     @default(28)
+  periodLength  Int     @default(5)
+  lastPeriodStart DateTime?
+  reminderNotes String? // JSON - admin written notes for bad days
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+
+model StreakRecord {
+  id                 String    @id @default(cuid())
+  userId             String    @unique
+  currentStreak      Int       @default(0)
+  longestStreak      Int       @default(0)
+  lastCheckinDate    DateTime?
+  totalDaysCompleted Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model DailyCheckin {
+  id          String   @id @default(cuid())
+  userId      String
+  date        DateTime
+  mood        String?
+  loveMeter   Int?
+  createdAt   DateTime @default(now())
+
+  @@unique([userId, date])
+}
+
+model StreakMilestone {
+  id          String   @id @default(cuid())
+  userId      String
+  milestone   Int
+  seen        Boolean  @default(false)
+  unlockedAt  DateTime @default(now())
+
+  @@unique([userId, milestone])
+}

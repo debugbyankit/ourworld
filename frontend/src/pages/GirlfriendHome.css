@@ -1,0 +1,371 @@
+/* ==========================================================
+   Home.css: Minimal Monochrome
+   Same class names as before. Needs index.css loaded first
+   (uses --bg, --surface, --ink, --border, --shadow-*, --ease).
+   ========================================================== */
+
+@keyframes homeFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes contentReveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.home-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--surface-2), transparent),
+    var(--bg);
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO */
+.hero {
+  padding: 72px 20px 56px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  animation: fadeInUp 0.9s var(--ease) both;
+}
+
+.delete-btn-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0 20px;
+}
+
+.delete-world-btn {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: color 0.3s var(--ease), letter-spacing 0.3s var(--ease);
+  padding: 8px 16px;
+}
+
+.delete-world-btn:hover {
+  color: #dc2626;
+  letter-spacing: 0.16em;
+}
+
+.hero-avatar {
+  width: 150px;
+  height: 150px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  margin: 0 auto 28px;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 8px var(--surface-2), var(--shadow-hover);
+  animation: homeFloat 5s ease-in-out infinite;
+}
+
+.hero-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.hero-tagline {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-bottom: 44px;
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+
+/* COUNTER */
+.counter-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.counter-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  min-width: 84px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  animation: fadeInUp 0.7s var(--ease) both;
+}
+
+.counter-box:nth-child(1) { animation-delay: 0.1s; }
+.counter-box:nth-child(2) { animation-delay: 0.18s; }
+.counter-box:nth-child(3) { animation-delay: 0.26s; }
+.counter-box:nth-child(4) { animation-delay: 0.34s; }
+
+.counter-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.counter-val {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.counter-label {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.together-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 14px;
+}
+
+/* SECTIONS */
+.section-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.today-section {
+  padding: 20px 0 40px;
+}
+
+.today-card {
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.today-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.today-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.today-card-header h2 {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.today-card-header span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.today-card-body {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+/* MESSAGES */
+.messages-section {
+  padding: 0 0 60px;
+}
+
+.messages-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+  animation: fadeInUp 0.6s var(--ease) both;
+}
+
+.msg-card:nth-child(1) { animation-delay: 0.05s; }
+.msg-card:nth-child(2) { animation-delay: 0.1s; }
+.msg-card:nth-child(3) { animation-delay: 0.15s; }
+.msg-card:nth-child(4) { animation-delay: 0.2s; }
+.msg-card:nth-child(5) { animation-delay: 0.25s; }
+
+.msg-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.msg-card.open {
+  border-color: var(--ink);
+  box-shadow: var(--shadow-hover);
+}
+
+.msg-card:active { transform: scale(0.995); }
+
+.msg-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.msg-date {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.msg-title {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.msg-toggle {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease), color 0.25s var(--ease);
+}
+
+.msg-card:hover .msg-toggle { color: var(--ink); }
+.msg-card.open .msg-toggle  { color: var(--ink); transform: rotate(180deg); }
+
+.msg-content {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  white-space: pre-line;
+  animation: contentReveal 0.45s var(--ease) both;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-muted);
+}
+
+.empty-state span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+
+.today-card-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  margin: 14px 0;
+  background: var(--surface-2);
+}
+
+.msg-card-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.home-logo {
+  width: 150px;
+}
+
+/* Greyscale emoji/images keep the palette strictly black & white.
+   Remove this block if you want real photos to stay in colour. */
+.hero-avatar img { filter: grayscale(1); }
+
+@media (max-width: 480px) {
+  .hero { padding: 48px 16px 40px; }
+
+  .today-card { padding: 22px 20px; }
+  .today-card:hover,
+  .msg-card:hover { transform: none; }
+
+  .counter-box {
+    min-width: 68px;
+    padding: 12px 14px;
+  }
+
+  .counter-val { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-avatar,
+  .hero-inner,
+  .counter-box,
+  .msg-card,
+  .msg-content {
+    animation: none !important;
+  }
+}

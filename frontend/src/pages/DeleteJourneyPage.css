@@ -1,0 +1,159 @@
+.dj-page {
+  position: fixed;
+  inset: 0;
+  background: #080510;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "DM Sans", sans-serif;
+}
+
+.dj-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 480px;
+  width: 100%;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Loader rings */
+.dj-loader {
+  position: relative;
+  width: 120px; height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.dj-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  animation: djSpin linear infinite;
+}
+
+.dj-r1 {
+  width: 120px; height: 120px;
+  border-top-color: rgba(232,100,122,0.6);
+  animation-duration: 2s;
+}
+
+.dj-r2 {
+  width: 90px; height: 90px;
+  border-top-color: rgba(167,139,250,0.4);
+  animation-duration: 1.5s;
+  animation-direction: reverse;
+}
+
+.dj-r3 {
+  width: 60px; height: 60px;
+  border-top-color: rgba(212,168,67,0.3);
+  animation-duration: 3s;
+}
+
+@keyframes djSpin { to { transform: rotate(360deg); } }
+
+.dj-heart {
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 1;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Text */
+.dj-text-wrap {
+  text-align: center;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dj-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  line-height: 1.5;
+  animation: djFadeIn 0.6s ease;
+}
+
+.dj-text-pause {
+  color: rgba(249,168,212,0.75);
+  font-size: clamp(1.2rem, 4vw, 1.7rem);
+}
+
+.dj-sub {
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  color: rgba(255,255,255,0.25);
+  font-style: italic;
+  text-align: center;
+  line-height: 1.7;
+  animation: djFadeIn 0.8s ease 0.3s both;
+}
+
+@keyframes djFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress */
+.dj-progress-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dj-progress-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dj-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e8647a, #a78bfa, #c9a55a);
+  border-radius: 10px;
+  transition: width 0.2s linear;
+}
+
+.dj-progress-pct {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.15);
+  font-family: monospace;
+  letter-spacing: 0.1em;
+}
+
+/* Fading memories */
+.dj-memories {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dj-memory-item {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: memoryFade ease-in-out infinite;
+}
+
+@keyframes memoryFade {
+  0%   { transform: translateY(0) scale(1);    opacity: 0; }
+  20%  { opacity: 0.3; }
+  80%  { opacity: 0.1; }
+  100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
