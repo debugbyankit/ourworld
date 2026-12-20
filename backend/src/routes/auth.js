@@ -1,77 +1,141 @@
 import { Router } from "express";
 import jwt from "jsonwebtoken";
-import bcrypt from "bcryptjs";
+import crypto from "crypto";
 import prisma from "../utils/prisma.js";
 
 const router = Router();
 
-// Admin login
+// ── Guessing protection (in memory) ─────────────────────────────
+const WINDOW = 15 * 60 * 1000;
+const tries = new Map();
+const lockedFor = (key, max) => {
+  const t = tries.get(key);
+  if (!t) return 0;
+  if (Date.now() - t.first > WINDOW) { tries.delete(key); return 0; }
+  return t.n >= max ? t.first + WINDOW - Date.now() : 0;
+};
+const noteFail = (key) => {
+  const now = Date.now();
+  let t = tries.get(key);
+  if (!t || now - t.first > WINDOW) t = { n: 0, first: now };
+  t.n += 1;
+  tries.set(key, t);
+};
+setInterval(() => {
+  for (const [k, t] of tries) if (Date.now() - t.first > WINDOW) tries.delete(k);
+}, 10 * 60 * 1000).unref();
+
+const tooMany = (res, ms) =>
+  res.status(429).json({ error: `Too many tries. Please wait ${Math.max(1, Math.ceil(ms / 60000))} minute(s) 💔` });
+
+const same = (a, b) => {
+  const x = Buffer.from(String(a ?? ""));
+  const y = Buffer.from(String(b ?? ""));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+};
+
+async function userForRole(role) {
+  let user = await prisma.user.findFirst({ where: { role } });
+  if (!user) user = await prisma.user.create({ data: { role } });
+  return user;
+}
+
+const sign = (user, role, expiresIn = "30d") =>
+  jwt.sign({ userId: user.id, role }, process.env.JWT_SECRET, { expiresIn });
+
+// ── Admin login (password) ──────────────────────────────────────
+// The password now comes from the ADMIN_PASSWORD setting. (It used to be written
+// into this file as "admin123", which anyone reading the code could use.)
 router.post("/admin", async (req, res) => {
-  const { password } = req.body;
+  const { password } = req.body || {};
   if (!password) return res.status(400).json({ error: "Password required" });
 
-  // const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
-  const adminPassword = "admin123";
-  const isValid = password === adminPassword;
-
-  if (!isValid) return res.status(401).json({ error: "Invalid password" });
-
-  // Get or create admin user
-  let user = await prisma.user.findFirst({ where: { role: "admin" } });
-  if (!user) {
-    user = await prisma.user.create({ data: { role: "admin" } });
+  const adminPassword = process.env.ADMIN_PASSWORD || "";
+  if (adminPassword.length < 8 || adminPassword === "admin123") {
+    return res.status(503).json({ error: "Password login is switched off. Open this site from NotesHub instead." });
   }
 
-  const token = jwt.sign(
-    { userId: user.id, role: "admin" },
-    process.env.JWT_SECRET,
-    { expiresIn: "30d" },
-  );
+  const key = `admin:${req.ip}`;
+  const wait = lockedFor(key, 5);
+  if (wait > 0) return tooMany(res, wait);
 
-  await prisma.siteSettings.updateMany({
-    data: { adminLoginCount: { increment: 1 } },
-  });
+  if (!same(password, adminPassword)) {
+    noteFail(key);
+    return res.status(401).json({ error: "Invalid password" });
+  }
+  tries.delete(key);
 
-  res.json({ token, role: "admin", userId: user.id });
+  const user = await userForRole("admin");
+  await prisma.siteSettings.updateMany({ data: { adminLoginCount: { increment: 1 } } });
+  res.json({ token: sign(user, "admin"), role: "admin", userId: user.id });
 });
 
-// Girlfriend login - answer-based
+// ── Girlfriend login (answers) ──────────────────────────────────
 router.post("/girlfriend", async (req, res) => {
-  const { nickname, startDate } = req.body;
+  const { nickname, startDate } = req.body || {};
 
-  const expectedNickname = (
-    process.env.GIRLFRIEND_SECRET_NAME || "parvini"
-  ).toLowerCase();
-  const expectedDate = process.env.GIRLFRIEND_START_DATE || "29/01/2026";
+  const key = `gf:${req.ip}`;
+  const wait = lockedFor(key, 5);
+  if (wait > 0) return tooMany(res, wait);
 
-  if (
-    nickname?.toLowerCase().trim() !== expectedNickname ||
-    startDate?.trim() !== expectedDate
-  ) {
+  // Both answers must be set in the environment (no defaults are kept in the code)
+  const expectedNickname = (process.env.GIRLFRIEND_SECRET_NAME || "").toLowerCase();
+  const expectedDate = process.env.GIRLFRIEND_START_DATE || "";
+  if (!expectedNickname || !expectedDate) {
+    return res.status(503).json({ error: "Login with answers is not set up. Open this site from NotesHub instead." });
+  }
+
+  const okName = same(String(nickname ?? "").toLowerCase().trim(), expectedNickname);
+  const okDate = same(String(startDate ?? "").trim(), expectedDate);
+  if (!okName || !okDate) {
+    noteFail(key);
     return res.status(401).json({ error: "Hmm... that doesn't seem right 💔" });
   }
+  tries.delete(key);
 
-  // Get or create girlfriend user
-  let user = await prisma.user.findFirst({ where: { role: "girlfriend" } });
-  if (!user) {
-    user = await prisma.user.create({ data: { role: "girlfriend" } });
-  }
-
-  const token = jwt.sign(
-    { userId: user.id, role: "girlfriend" },
-    process.env.JWT_SECRET,
-    { expiresIn: "30d" },
-  );
-
-  res.json({ token, role: "girlfriend", userId: user.id });
+  const user = await userForRole("girlfriend");
+  res.json({ token: sign(user, "girlfriend"), role: "girlfriend", userId: user.id });
 });
 
-// Verify token
+// ── Sign in with NotesHub ───────────────────────────────────────
+// NotesHub signs a short note (60 seconds, one use). If it is genuine we hand
+// back this site's normal login. The note is checked against SSO_SECRET, which
+// only the two servers know.
+const usedNotes = new Map(); // jti -> expiry time
+router.post("/sso", async (req, res) => {
+  const secret = process.env.SSO_SECRET || "";
+  if (secret.length < 24) return res.status(503).json({ error: "Sign in with NotesHub is not set up" });
+
+  const key = `sso:${req.ip}`;
+  const wait = lockedFor(key, 10);
+  if (wait > 0) return tooMany(res, wait);
+
+  try {
+    const p = jwt.verify(String(req.body?.token || ""), secret, {
+      algorithms: ["HS256"], audience: "love-site", issuer: "noteshub",
+    });
+    if (!p.jti || (p.role !== "admin" && p.role !== "girlfriend")) throw new Error("bad note");
+
+    const now = Date.now();
+    for (const [id, exp] of usedNotes) if (exp < now) usedNotes.delete(id);
+    if (usedNotes.has(p.jti)) throw new Error("already used");
+    usedNotes.set(p.jti, now + 5 * 60 * 1000);
+
+    const user = await userForRole(p.role);
+    if (p.role === "admin") {
+      await prisma.siteSettings.updateMany({ data: { adminLoginCount: { increment: 1 } } });
+    }
+    res.json({ token: sign(user, p.role, "14d"), role: p.role, userId: user.id });
+  } catch {
+    noteFail(key);
+    res.status(401).json({ error: "This sign-in link has expired. Open it again from NotesHub." });
+  }
+});
+
+// ── Verify token ────────────────────────────────────────────────
 router.get("/me", async (req, res) => {
   const auth = req.headers.authorization;
-  if (!auth?.startsWith("Bearer "))
-    return res.status(401).json({ error: "Unauthorized" });
-
+  if (!auth?.startsWith("Bearer ")) return res.status(401).json({ error: "Unauthorized" });
   try {
     const decoded = jwt.verify(auth.slice(7), process.env.JWT_SECRET);
     res.json({ userId: decoded.userId, role: decoded.role });

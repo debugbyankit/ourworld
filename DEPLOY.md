@@ -99,8 +99,8 @@ Scroll down to **Environment Variables** and add these one by one:
 | `NODE_ENV` | `production` |
 | `FRONTEND_URL` | `https://placeholder.vercel.app` (update after Step 4) |
 | `ADMIN_PASSWORD` | Your chosen admin password |
-| `GIRLFRIEND_SECRET_NAME` | `parvini` |
-| `GIRLFRIEND_START_DATE` | `29/01/2026` |
+| `GIRLFRIEND_SECRET_NAME` | `your-secret-name` |
+| `GIRLFRIEND_START_DATE` | `DD/MM/YYYY` |
 
 ### 3e. Deploy
 1. Click **Create Web Service**
@@ -170,7 +170,7 @@ Now update the `FRONTEND_URL` in Render with your real Vercel URL:
 ## STEP 6 — Test Everything
 
 1. Open your Vercel URL in browser
-2. Try **Girlfriend login**: name = `parvini`, date = `29/01/2026`
+2. Try **Girlfriend login**: name = `your-secret-name`, date = `DD/MM/YYYY`
 3. Try **Admin login**: go to `/admin/login`, use your `ADMIN_PASSWORD`
 4. In Admin → post a message, add a song, add a memory
 5. Open chat on two different browsers (one as admin, one as girlfriend) → test real-time chat

@@ -33,6 +33,10 @@ const MORE_LINKS = [
   // { to: "/reassure",  icon: Heart,         label: "Just for You"},
 ];
 
+// Link back to the NotesHub chat (set VITE_CHAT_URL to turn it on)
+const CHAT_URL = (import.meta.env.VITE_CHAT_URL || "").replace(/\/+$/, "");
+const chatHref = CHAT_URL ? `${CHAT_URL}/?stay=1` : "";
+
 export default function Navbar() {
   const { user, logout } = useAuth();
   const location  = useLocation();
@@ -130,6 +134,11 @@ export default function Navbar() {
 
         {/* Right controls */}
         <div className="navbar-right">
+          {chatHref && (
+            <a className="nav-logout hide-mobile" href={chatHref} title="Back to the chat">
+              <span>💬 Chat</span>
+            </a>
+          )}
          
           <button className="nav-logout hide-mobile" onClick={handleLogout} title="Logout">
             <LogOut size={15} />
@@ -184,6 +193,10 @@ export default function Navbar() {
                     <span>Admin Panel</span>
                   </Link>
                 </>
+              )}
+
+              {chatHref && (
+                <a className="mobile-logout" href={chatHref}>💬 Back to chat</a>
               )}
 
               <button className="mobile-logout" onClick={handleLogout}>

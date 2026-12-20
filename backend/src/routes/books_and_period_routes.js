@@ -179,15 +179,15 @@
 
 
 import express from "express";
-import { PrismaClient } from "@prisma/client";
+import prisma from "../utils/prisma.js";
+import { authenticate, requireAdmin } from "../middleware/auth.js";
 
 const router = express.Router();
-const prisma = new PrismaClient();
 
 // ---- BOOKS ----
 
 // GET all books
-router.get("/books", async (req, res) => {
+router.get("/books", authenticate, async (req, res) => {
   try {
     const books = await prisma.book.findMany({
       orderBy: { createdAt: "desc" }
@@ -199,7 +199,7 @@ router.get("/books", async (req, res) => {
 });
 
 // POST add book (admin only)
-router.post("/books", async (req, res) => {
+router.post("/books", authenticate, requireAdmin, async (req, res) => {
   try {
     const {
       title,
@@ -234,7 +234,7 @@ router.post("/books", async (req, res) => {
 });
 
 // PATCH update read progress
-router.patch("/books/:id/progress", async (req, res) => {
+router.patch("/books/:id/progress", authenticate, async (req, res) => {
   try {
     const { progress } = req.body;
 
@@ -250,7 +250,7 @@ router.patch("/books/:id/progress", async (req, res) => {
 });
 
 // DELETE book (admin only)
-router.delete("/books/:id", async (req, res) => {
+router.delete("/books/:id", authenticate, requireAdmin, async (req, res) => {
   try {
     await prisma.book.delete({
       where: { id: Number(req.params.id) }

@@ -56,8 +56,8 @@ PORT=5000
 FRONTEND_URL="http://localhost:5173"
 
 ADMIN_PASSWORD="choose-your-admin-password"
-GIRLFRIEND_SECRET_NAME="parvini"
-GIRLFRIEND_START_DATE="29/01/2026"
+GIRLFRIEND_SECRET_NAME="your-secret-name"
+GIRLFRIEND_START_DATE="DD/MM/YYYY"
 ```
 
 ### Step 4 — Install dependencies and set up DB
@@ -117,8 +117,8 @@ Open http://localhost:5173 in your browser! 🎉
 ## 🔐 Login Credentials
 
 **Girlfriend Login:**
-- Answer 1: `parvini` (the name you gave her)
-- Answer 2: `29/01/2026` (relationship start date)
+- Answer 1: `your-secret-name` (the name you gave her)
+- Answer 2: `DD/MM/YYYY` (relationship start date)
 
 **Admin Login:**
 - Go to: http://localhost:5173/admin/login
@@ -153,8 +153,8 @@ Open http://localhost:5173 in your browser! 🎉
    - `JWT_SECRET` → your secret
    - `FRONTEND_URL` → your Vercel URL (add after step below)
    - `ADMIN_PASSWORD` → your admin password
-   - `GIRLFRIEND_SECRET_NAME` → parvini
-   - `GIRLFRIEND_START_DATE` → 29/01/2026
+   - `GIRLFRIEND_SECRET_NAME` → your-secret-name
+   - `GIRLFRIEND_START_DATE` → DD/MM/YYYY
    - `NODE_VERSION` → 20
 
 6. Click **Deploy** — you'll get a URL like `https://romantic-backend.onrender.com`
@@ -206,8 +206,8 @@ Open http://localhost:5173 in your browser! 🎉
 ### Change login answers:
 Edit `backend/.env`:
 ```env
-GIRLFRIEND_SECRET_NAME="parvini"       ← change this
-GIRLFRIEND_START_DATE="29/01/2026"     ← change this
+GIRLFRIEND_SECRET_NAME="your-secret-name"       ← change this
+GIRLFRIEND_START_DATE="DD/MM/YYYY"     ← change this
 ```
 
 ### Change relationship start date for the timer:

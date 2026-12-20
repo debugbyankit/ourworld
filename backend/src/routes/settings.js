@@ -138,7 +138,7 @@ router.patch("/birthday", authenticate, requireAdmin, async (req, res) => {
   res.json({ showBirthday: updated.showBirthday });
 });
 
-router.patch("/delete-forever", async (req, res) => {
+router.patch("/delete-forever", authenticate, async (req, res) => {
   try {
     let settings = await prisma.siteSettings.findFirst();
     if (!settings) return res.status(404).json({ error: "Not found" });

@@ -23,6 +23,7 @@ import streakRoutes from "./routes/streak.js";
 import capsuleRoutes from "./routes/capsules.js";
 import memeRoutes from "./routes/memes.js";
 import adminDiaryRoutes from "./routes/adminDiary.js";
+import { buildAllowedOrigins, corsOrigin } from "./utils/cors.js";
 
 
 
@@ -36,21 +37,17 @@ const server = createServer(app);
 const wss = new WebSocketServer({ server, path: "/ws" });
 
 // ── CORS ───────────────────────────────────────────────────────
-const rawOrigin = process.env.FRONTEND_URL || "";
-const allowedOrigins = [
-  ...rawOrigin.split(",").map(o => o.trim()).filter(Boolean),
-  "http://localhost:5173",
-  "http://localhost:3000",
-];
+// Behind Render / Railway the real visitor address comes in a header
+app.set("trust proxy", 1);
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  next();
+});
 
-app.use(cors({
-  origin: (origin, cb) => {
-    if (!origin) return cb(null, true); // allow curl / Postman
-    const ok = allowedOrigins.some(o => origin === o || origin.startsWith(o));
-    ok ? cb(null, true) : cb(new Error(`CORS blocked: ${origin}`));
-  },
-  credentials: true,
-}));
+const allowedOrigins = buildAllowedOrigins(process.env.FRONTEND_URL);
+
+app.use(cors({ origin: corsOrigin(allowedOrigins), credentials: true }));
 
 app.use(express.json({ limit: "50mb" }));
 
@@ -100,6 +97,8 @@ setupWebSocket(wss);
 
 // ── Start ──────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
+if ((process.env.ADMIN_PASSWORD || "").length < 8) console.warn("ADMIN_PASSWORD is missing or short: admin password login is OFF (sign in through NotesHub).");
+if ((process.env.SSO_SECRET || "").length < 24) console.warn("SSO_SECRET is missing or short: Sign in with NotesHub is OFF.");
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`💕 Romantic server running on port ${PORT}`);
   console.log(`   Allowed origins: ${allowedOrigins.join(", ")}`);

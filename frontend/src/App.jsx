@@ -40,6 +40,7 @@ import BirthdayPage from "./pages/BirthdayPage";
 import FinalMemorialPage from "./pages/FinalMemorialPage";
 
 import HisLettersPage from "./pages/HisLettersPage";
+import SsoPage from "./pages/SsoPage";
 
 
 function ProtectedRoute({ children, role }) {
@@ -66,6 +67,9 @@ function AppRoutes() {
     () => sessionStorage.getItem("animSeen") === "true"
   );
   
+
+  // "Open Our World" from NotesHub arrives here (checked before any of the pages below)
+  if (window.location.pathname === "/sso") return <SsoPage />;
 
   // Show animation if admin toggled it on AND she hasn't seen it this session
   const showAnimation =
