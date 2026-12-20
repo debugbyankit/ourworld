@@ -1,3 +1,7 @@
+> **NOTE (newer instructions):** the deployment steps in the bundle's README.md replace the Render parts of this guide:
+> Build Command `npm install --include=dev`, Start Command `node src/index.js`, do NOT set NODE_ENV or PORT, use a SEPARATE Neon database,
+> and create the tables from your own computer with `npx prisma db push` (Render's free plan has no Shell).
+
 # 🚀 Complete Deployment Guide
 
 ## Overview
