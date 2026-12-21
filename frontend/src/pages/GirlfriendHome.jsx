@@ -131,9 +131,8 @@ export default function GirlfriendHome() {
   const counter = useCounter(startDate);
 
   const greeting = () => {
-    // Never lose yourself again. I wish you peace, success, and a beautiful life ahead. take care
     // return "Those were the best days of my life, you know. I wonder if you're still here sometimes. 🫶";
-    return "Never lose yourself again. I wish you peace, success, and a beautiful life ahead. take care";
+    return "My Dumboo, you make every day feel special. I will always choose you. ❤️";
   };
 
   useEffect(() => {
