@@ -6,6 +6,7 @@ import { Heart, ChevronDown, ChevronUp } from "lucide-react";
 import "./GirlfriendHome.css";
 // import StreakWidget from "./StreakWidget.jsx";
 import { EndingTrigger } from "./EndingPage";
+import FunCorner from "../components/FunCorner";
 
 function useCounter(startDate) {
   const [time, setTime] = useState({});
@@ -212,6 +213,8 @@ export default function GirlfriendHome() {
       </section>
 
       {/* <EndingTrigger /> */}
+
+      <FunCorner />
 
       {/* {counterOn && (
         <div className=" flex justify-center relative bottom-25">
