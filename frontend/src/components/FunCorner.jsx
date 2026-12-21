@@ -8,12 +8,60 @@ const MOODS = {
   "🥺 Missing you": "I'm missing you too. Send me a message right now.",
 };
 const LETTERS = {
-  "Open when you can't sleep": "Close your eyes. Think of our next meeting. Shubh ratri, Dumboo.",
-  "Open when you're angry at me": "Be angry, that's fine. Just talk to me after. I want us, not to win.",
-  "Open when you doubt yourself": "You have handled hard days before. I believe in you.",
+  "Open when you can't sleep": "Close your eyes. Just imagine me sleeping with u, my one leg is on you 🤭 Gud nightyy babu 😜",
+  "Open when you're angry at me": "Be angry, but just imagine my tommy onces 🥺",
+  "Open when you doubt yourself": "I'm with u always, u know it right. Just call me, let's disskiss.",
 };
-const WHEEL = ["Movie night 🎬", "Long call 📞", "Ice cream 🍦", "Evening walk 🌆", "Cook together 🍜", "Your choice 👑"];
-const COUPONS = ["One long call", "You win the argument", "Ice cream on me", "A song just for you"];
+const WHEEL = ["Snap call 📸", "Uno game 🃏", "Online chess ♟️", "Watch a movie together on call 🎬", "Same food, video dinner 🍜", "Sleep call 🌙", "Ludo match 🎲", "Show me your day in 5 photos 📷"];
+const PRIZES = [
+  "You won one long sleep call 🌙",
+  "You won an argument, no fighting back from me 🏆",
+  "You won a surprise snap from me 📸",
+  "You won a voice note whenever you ask 🎙️",
+  "You won one full evening, only for you 💕",
+  "You won a song from me on call 🎶",
+  "You won a special chess game with Shrii Adi 😁",
+  "You won 3 tasks! Tell me and I'll do them without arguing 👑",
+  "You won a 1 hour video date 💻",
+  "You won a handwritten letter, sent as a photo 💌",
+  "You won an Uno rematch, and I'll let you win 🃏",
+];
+
+function ScratchCard() {
+  const [prize] = useState(() => PRIZES[Math.floor(Math.random() * PRIZES.length)]);
+  const paint = (el) => {
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    const c = el.getContext("2d");
+    c.fillStyle = "#b86b8c";
+    c.fillRect(0, 0, el.width, el.height);
+    c.fillStyle = "#fff";
+    c.font = "20px sans-serif";
+    c.textAlign = "center";
+    c.fillText("Scratch here ✨", el.width / 2, el.height / 2 + 7);
+  };
+  const scratch = (e) => {
+    if (e.pointerType === "mouse" && e.buttons !== 1) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const c = el.getContext("2d");
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.arc(((e.clientX - r.left) * el.width) / r.width, ((e.clientY - r.top) * el.height) / r.height, 22, 0, Math.PI * 2);
+    c.fill();
+  };
+  return (
+    <div style={card}>
+      <h3>Scratch your love coupon 🎟️</h3>
+      <div style={{ position: "relative", maxWidth: 320, margin: "10px auto", minHeight: 120 }}>
+        <p style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: 12 }}>{prize}</p>
+        <canvas ref={paint} width={320} height={120} onPointerDown={scratch} onPointerMove={scratch}
+          style={{ position: "relative", width: "100%", height: 120, borderRadius: 12, touchAction: "none", cursor: "pointer" }} />
+      </div>
+      <p>Screenshot your prize and send it to me 💕</p>
+    </div>
+  );
+}
 
 const card = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 18, padding: 20, textAlign: "center" };
 const btn = { margin: 5, padding: "10px 16px", borderRadius: 999, border: "1px solid rgba(255,150,190,0.45)", background: "transparent", color: "inherit", cursor: "pointer" };
@@ -33,7 +81,6 @@ function Picker({ title, items }) {
 
 export default function FunCorner() {
   const [spin, setSpin] = useState("");
-  const [coupon, setCoupon] = useState("");
   const now = new Date();
   const hour = now.getHours();
   const hello = hour < 12 ? "Good morning ☀️" : hour < 18 ? "Good afternoon 🌸" : "Good evening 🌙";
@@ -55,13 +102,7 @@ export default function FunCorner() {
         <button style={btn} onClick={() => setSpin(WHEEL[Math.floor(Math.random() * WHEEL.length)])}>Spin</button>
         {spin && <p>{spin}</p>}
       </div>
-      <div style={card}>
-        <h3>Love coupons 🎟️</h3>
-        {COUPONS.map((c) => (
-          <button key={c} style={btn} onClick={() => setCoupon(c)}>{c}</button>
-        ))}
-        {coupon && <p>Coupon picked: {coupon}. Screenshot this and send it to me 💕</p>}
-      </div>
+      <ScratchCard />
     </section>
   );
 }
