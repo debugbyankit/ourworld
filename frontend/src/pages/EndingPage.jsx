@@ -21,7 +21,7 @@ const FINAL_PARAGRAPHS = [
   "It meant everything.",
   "Go live your life, babu. All of it. Fully.",
   "I'll be okay. And so will you.",
-  "— Ahtsham 🤍",
+  "— Aditya 🤍",
 ];
 
 // ── Floating petals ───────────────────────────────────────────

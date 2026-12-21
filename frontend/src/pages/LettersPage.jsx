@@ -4,7 +4,7 @@ import { ArrowLeft, Volume2, VolumeX, ChevronDown, BookOpen, Feather } from "luc
 import "./LettersPage.css";
 
 // ─────────────────────────────────────────────────────────────
-// THE LETTERS — written in Ahtsham's voice, dark romantic style
+// THE LETTERS — written in Aditya's voice, dark romantic style
 // ─────────────────────────────────────────────────────────────
 const LETTERS = [
   {
@@ -42,7 +42,7 @@ const LETTERS = [
       "It's almost 4am. Song just changed. This one's better.",
 
       "Goodnight",
-      "— Ahtsham"
+      "— Aditya"
     ]
   }
 ];
@@ -315,7 +315,7 @@ export default function LettersPage() {
         <header className="letters-opening">
           <div className="opening-ornament">✦ ✦ ✦</div>
           <h1 className="opening-title">Letters I Never Sent</h1>
-          <p className="opening-byline">Written by Ahtsham, for Parvini</p>
+          <p className="opening-byline">Written by Aditya, for Parvini</p>
           <p className="opening-epigraph">
             "There are letters you write not because you expect them to arrive,<br />
             but because you need to say the truth somewhere —<br />

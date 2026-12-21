@@ -90,7 +90,7 @@ export default function DecisionPage() {
           </div>
         )}
 
-        <p className="dp-sig">— Ahtsham</p>
+        <p className="dp-sig">— Aditya</p>
       </div>
     </div>
   );

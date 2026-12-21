@@ -214,7 +214,7 @@ const SCENES = [
       "I love you. I love your voice. I love your eyes. I love the version of you that you don't show everyone — the one that's a little softer and a little braver than you think you are.",
       "I'll be here.",
       "I always will be.",
-      "Ahtsham 💕",
+      "Aditya 💕",
     ],
   },
   {

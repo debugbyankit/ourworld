@@ -20,7 +20,7 @@ const VIDEOS = [
   {
     url: "#", // Replace with your Cloudinary URL
     label: "What I really want to say 🤍",
-    from: "Ahtsham",
+    from: "Aditya",
   },
 ];
 
@@ -53,7 +53,7 @@ const LETTER_LINES = [
   "Whatever this year brings I'll be here.",
   "Always.",
   "Happy Birthday, Parvini. 🌸",
-  "— Ahtsham 💕",
+  "— Aditya 💕",
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -404,7 +404,7 @@ function ActFinale({ onDone }) {
         <p className="bd-finale-sub">
           From Greater Noida, with everything he has.
         </p>
-        <p className="bd-finale-sig">— Ahtsham 🤍</p>
+        <p className="bd-finale-sig">— Aditya 🤍</p>
 
         <button className="bd-done-btn" onClick={onDone}>
           <Heart size={16} fill="currentColor" />

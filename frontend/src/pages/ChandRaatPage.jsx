@@ -216,7 +216,7 @@ export default function ChandRaatPage({ onDone }) {
 
         {showClose && (
           <div className="cr-footer cr-fade-in">
-            <p className="cr-footer-sig">— Ahtsham 🌙</p>
+            <p className="cr-footer-sig">— Aditya 🌙</p>
             {onDone && (
               <button className="cr-close-btn" onClick={onDone}>
                 🌙 Continue

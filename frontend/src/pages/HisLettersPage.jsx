@@ -110,7 +110,7 @@ export default function HisLettersPage() {
             ))}
           </div>
 
-          <p className="hl-sig">— Ahtsham</p>
+          <p className="hl-sig">— Aditya</p>
         </div>
 
         {/* Navigation */}
