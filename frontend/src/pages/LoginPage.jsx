@@ -17,7 +17,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await loginGirlfriend(nickname.trim(), startDate.trim());
-      toast.success("Hey Acchu");
+      toast.success("Hey Dumboo");
       navigate("/");
     } catch (err) {
       toast.error(err.response?.data?.error || "Doesn't seem right");

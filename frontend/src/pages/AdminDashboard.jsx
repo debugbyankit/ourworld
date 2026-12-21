@@ -1644,7 +1644,7 @@ function SettingsPanel() {
             onChange={(e) =>
               setS((f) => ({ ...f, coupleNames: e.target.value }))
             }
-            placeholder="e.g. Me & Acchu"
+            placeholder="e.g. Me & Dumboo"
           />
         </div>
         <div>
