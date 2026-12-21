@@ -7,6 +7,7 @@ import "./GirlfriendHome.css";
 // import StreakWidget from "./StreakWidget.jsx";
 import { EndingTrigger } from "./EndingPage";
 import FunCorner from "../components/FunCorner";
+import { startMusic } from "../utils/music";
 
 function useCounter(startDate) {
   const [time, setTime] = useState({});
@@ -135,6 +136,12 @@ const HERO_LINES = [
 
 export default function GirlfriendHome() {
   const [lineIndex, setLineIndex] = useState(0);
+  // Coming from NotesHub there is no login tap, so start on her first touch
+  useEffect(() => {
+    const go = () => startMusic().catch(() => {});
+    startMusic().catch(() => window.addEventListener("pointerdown", go, { once: true }));
+    return () => window.removeEventListener("pointerdown", go);
+  }, []);
   useEffect(() => {
     const id = setInterval(
       () => setLineIndex((i) => (i + 1) % HERO_LINES.length),
