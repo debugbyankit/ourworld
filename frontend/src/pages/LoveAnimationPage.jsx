@@ -64,7 +64,7 @@ const SCENES = [
     lines: [
       { text: "Can we talk about her eyes for a second.", delay: 0, size: "md", color: "soft" },
       { text: "He noticed them first.", delay: 1800, size: "md", color: "soft" },
-      { text: "September 6th.", delay: 3000, size: "lg", color: "rose" },
+      { text: "Just one look.", delay: 3000, size: "lg", color: "rose" },
       { text: "He hasn't stopped noticing since.", delay: 4500, size: "md", color: "soft" },
     ],
   },
@@ -75,10 +75,9 @@ const SCENES = [
     type: "typewriter",
     lines: [
       { text: "And her voice.", delay: 0, size: "lg", color: "rose" },
-      { text: "The first time she called —", delay: 1500, size: "md", color: "soft" },
-      { text: "he forgot what he was going to say.", delay: 2800, size: "md", color: "soft" },
-      { text: "He still forgets sometimes.", delay: 4200, size: "md", color: "rose" },
-      { text: "She thinks it's cute.", delay: 5400, size: "sm", color: "soft" },
+      { text: "One hello from her —", delay: 1500, size: "md", color: "soft" },
+      { text: "and his whole day gets better.", delay: 2800, size: "md", color: "soft" },
+      { text: "It still does.", delay: 4200, size: "md", color: "rose" },
     ],
   },
   {
@@ -117,10 +116,9 @@ const SCENES = [
     songTitle: "I Wanna Be Yours",
     lines: [
       { text: "This song.", delay: 0, size: "lg", color: "soft" },
-      { text: "He listens to it and thinks of her.", delay: 2000, size: "md", color: "soft" },
+      { text: "It reminds him of her.", delay: 2000, size: "md", color: "soft" },
       { text: "Every single time.", delay: 3800, size: "md", color: "rose" },
-      { text: "He never told her that.", delay: 5200, size: "sm", color: "soft" },
-      { text: "He's telling her now.", delay: 6200, size: "md", color: "glow" },
+      { text: "Now you know.", delay: 5600, size: "md", color: "glow" },
     ],
   },
   {
@@ -129,14 +127,14 @@ const SCENES = [
     duration: 0,
     type: "world_scene",
     lines_before: [
-      "The world has opinions about them.",
-      "Her parents have opinions.",
-      "Society has opinions.",
-      "People who don't know either of them have opinions.",
+      "Life gets busy.",
+      "Days get long.",
+      "Not everything goes to plan.",
+      "Some moments feel heavy.",
     ],
-    response: "He has one thing to say back to all of them.",
-    big_text: "I don't care.",
-    after: "Not because he's reckless.\nBecause she's worth every single opinion in the world.",
+    response: "He has one thing to say about all of it.",
+    big_text: "Still you.",
+    after: "On the easy days and the hard ones.\nAlways you.",
   },
   {
     id: "admission",
@@ -144,11 +142,11 @@ const SCENES = [
     duration: 7000,
     type: "typewriter",
     lines: [
-      { text: "Things didn't go the way they were supposed to.", delay: 0, size: "md", color: "soft" },
-      { text: "The college.", delay: 2000, size: "lg", color: "rose" },
-      { text: "The plans.", delay: 3000, size: "lg", color: "rose" },
-      { text: "The future that looked a certain way.", delay: 4000, size: "md", color: "soft" },
-      { text: "He knows.", delay: 5500, size: "md", color: "soft" },
+      { text: "He can't promise every day will be perfect.", delay: 0, size: "md", color: "soft" },
+      { text: "But he can promise", delay: 2000, size: "md", color: "soft" },
+      { text: "his time.", delay: 3000, size: "lg", color: "rose" },
+      { text: "His care.", delay: 4000, size: "lg", color: "rose" },
+      { text: "And his whole heart.", delay: 5500, size: "md", color: "soft" },
       { text: "He's not going anywhere.", delay: 6500, size: "lg", color: "glow" },
     ],
   },
@@ -158,7 +156,7 @@ const SCENES = [
     duration: 0,
     type: "quiz",
     question: "Last question. Most important one.",
-    subquestion: "When everything fell apart — who was still there?",
+    subquestion: "On a hard day, who do you want beside you?",
     options: [
       { label: "Everyone 🌍", response: "Really? Everyone? 😌" },
       { label: "Some people 🤷", response: "Some. Not all. He noticed." },
@@ -174,46 +172,13 @@ const SCENES = [
     type: "final_letter",
     paragraphs: [
       "Dumboo.",
-      "The world just did something unfair to you. And I know you're sitting somewhere right now carrying it quietly, the way you carry everything, without making a sound, without letting anyone see how heavy it actually is.",
-      "I see it.",
-      "I want you to know something, and I need you to really hear it:",
-      "Your story is not over. It got harder. It got more complicated. It took a turn nobody planned for. But it is not over.",
-      "And I am not over it either.",
-      // "I know I get jealous sometimes. I know I'm not always perfect. I know there are things I hate and things I say wrong and moments where I fall short. I'm working on it. I promise I'm working on it.",
-      "And yeah there are things that you need to know about my past",
-      "i haven't told you about my female friends yet so let me tell you today everything about them and the reason why I dont talk about them",
-      "i have had a few female friends in my school life where some of them showed interest in me at different times and some situations were not just normal friendship",
-      "i am not someone who enjoys or invests in multiple emotional connections outside a relationship at least thats what I believe in.",
-      "So I have basically four female friends Drishti, Alisha, Sakshi and Saniya",
-      "You know everything about Saniya (remember the girl who tried to kiss me by making me hero 😂)",
-      "Drishti and alisha were my classmates. alisha came in class 6th and drishti was my classmate since starting. Drishti liked me from very starting. Now we got seperate but somehow all of us came to class 11th together because of biology where we met sakshi. While saniya was one year junior to me now she is in delhi university one year senior to me 🥲",
-      "Alisha and I became friends because she sat next to me because her roll number was 2 and mine one. She had tried to i dont know may be flirt with me so many times and all the time she used to get jealous of me when I talk to some other girls.",
-      "some days ago Alisha messaged me on insta to know what i am doing right now and asked me questions like do you have any gf , guess what did I say. I said yes. She replied with cry emoji to my yes msg. and then as soon as she knew that I have a gf she shift her tone to Bhai/Bro 😂, and we talked for a while. Then, after one day she said ki please delete messages from your side. I did obv. And Ik why she wanted me to delete messages because she asked me some weird questions.",
-      "Drishti and I were really good friend and we still are. She and I had a great bonding like she was really so supportive.Drishti used to came from a place near jewar,She liked mintos toffee so I used to take her toffees daily because she wanted me to do this. Now is the interesting part, Drishti proposed me in class 10th. Here's the twist Sachin liked drishti and saniya but Drishti and saniya liked me. So Sachin despite of being my friend got so so so so much jealous of me ",
-      "We had fights over small-small things. We stopped talking to each other for about a year straight. And chhoti moti ladayia to  hoti rehti thi in which we used to stopped talking for days , weeks or months.",
-      "Good thing is we sat one day and made decision like we will not fight over girls. That was the time we both stopped talking to each and every girls. Thats why It became our habit to avoid any girl whether we like them or not. sb se tedhe muh baat krna.",
-      "I felt bad for drishti for that time, she was actually a good girl (Good girl - achhi wali), she always shared her lunch with me , always wanted me to be her side ,in her group and even once fight with teacher just so I can be in her group. I dont felt anything with her except she was such a nice girl.",
-      "Now saniya was from my hometown jewar same caste same religion. Her father and my father has a great bonding I mean they are still friends. her father has business of furniture. I can say the best furniture in the jewar, no doubt.Btw she once gave me box of chocolates , once gave me watch and ring. I threw that ring on her face. I felt bad now actually.she cried a lot and said I hate you on my face.",
-      "I have always been a guy who never wanted to be in a relationship, If i wanted I've been in a realtionship long before ago",
-      "You've always wondered ki why i dont have their numbers, first of all they dont have phones from the very starting, we got seperate after class 12th like your mom said friendship should end with end of the school.",
-      "plus their parents are so so so strict. I mean yours are nothing compare to theirs",
-      
-      "Btw I met drishti last week because she had to buy something for her mom for mother's day.",
-      "I do have their numbers but",
-      "I was and I still am a guy who dont like talking to female friends for hours , I can talk to you for hours or for a day. Whats the point of talking to them for hours if they are friends only.",
-
-      // "Thats why I've always told you that male and female can never be just friends. And by the time you understand it , I hope it would not be late.",
-      // "about men's nature ?, they got jealous upto certain time after that they stopped caring about anything. This is true",
-      // "Khair",
-      "Here is what I will never fall short on:",
-
-      "Being on your side.",
-      "The whole world can be against us. Fine. Let it. I've been on your side since September. Since a Wednesday workshop where you smiled at me and told me you were good while I was already completely done for.",
-      "I'll be on your side in every September after this one.",
-      "Go eat something, babu. Seriously. You never eat properly and it drives me crazy.",
-      "I love you. I love your voice. I love your eyes. I love the version of you that you don't show everyone — the one that's a little softer and a little braver than you think you are.",
-      "I'll be here.",
-      "I always will be.",
+      "I am not always good with words, so let me keep this simple and true.",
+      "You are my favourite part of every day. Your smile fixes my mood, and your voice feels like home.",
+      "I love the big moments with you, and the small silly ones even more.",
+      "Yes, I get jealous. It is only because you matter so much to me.",
+      "Whatever comes next, I want to face it with you, and be on your side through it.",
+      "Go eat something, babu. And take care of yourself for me.",
+      "I love you, Acchu.",
       "Aditya 💕",
     ],
   },
@@ -230,7 +195,7 @@ const SCENES = [
       "And know that somewhere right now",
       "he's thinking of you.",
       "He always is.",
-      "jaooooooooooooooooooo yaha se ab",
+      "Now smile. 💕",
     ],
   },
 ];
@@ -694,7 +659,7 @@ export default function LoveAnimationPage({ onDone }) {
           <div className="la-start-heart">💕</div>
           <h1 className="la-start-title">He made something for you.</h1>
           <p className="la-start-sub">Put your earphones in. Find a quiet moment.</p>
-          <p className="la-start-sub2">This one's just for you, Parvini. 🤍</p>
+          <p className="la-start-sub2">This one's just for you, Dumboo. 🤍</p>
           <button
             className="la-start-btn"
             onClick={() => {
