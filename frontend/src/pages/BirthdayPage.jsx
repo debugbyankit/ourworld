@@ -38,9 +38,9 @@ const LOVE_THINGS = [
 ];
 
 const SONGS = [
-  "https://res.cloudinary.com/dglmkbwr3/video/upload/v1775815846/I_have_got_my_eyes_on_you_ljieag.mp3",
-  "https://res.cloudinary.com/dglmkbwr3/video/upload/v1775815659/I_Wanna_Be_Yours_Arctic_Monkeys_Slowed_Reverb_lyrics_edit_lyricvideo_songedits_teJpCLP5ewA_cpl6hd.mp3",
-  "https://res.cloudinary.com/dglmkbwr3/video/upload/v1775815657/yung_kai_-_blue_Lyrics_4adZ7AguVcw_zq5y7x.mp3",
+  "/songs/song1.mp3",
+  "/songs/song2.mp3",
+  "/songs/song3.mp3",
 ];
 
 const LETTER_LINES = [
