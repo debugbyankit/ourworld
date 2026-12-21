@@ -63,8 +63,8 @@ const SCENES = [
     type: "typewriter",
     lines: [
       { text: "Can we talk about her eyes for a second.", delay: 0, size: "md", color: "soft" },
-      { text: "He noticed them first.", delay: 1800, size: "md", color: "soft" },
-      { text: "Just one look.", delay: 3000, size: "lg", color: "rose" },
+      { text: "The day we first met.", delay: 1800, size: "md", color: "soft" },
+      { text: "31st August.", delay: 3000, size: "lg", color: "rose" },
       { text: "He hasn't stopped noticing since.", delay: 4500, size: "md", color: "soft" },
     ],
   },
