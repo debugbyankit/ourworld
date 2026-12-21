@@ -5,7 +5,7 @@ import EndingPage from "./EndingPage";
 import "./DecisionPage.css";
 
 const MESSAGE_LINES = [
-  "Dumboo,",
+  "Mina,",
   "I know u are reading this. And I know u haven't visited site from yesterday. Its okay. I understand.",
   "I just wanna say one last thing before anything.",
   "I loved u. fully. completely. without thinking twice. I built this whole website for u spending weeks on it, wrote u messages daily, thought about u every single day. Not because u asked me to. Because u were worth it to me.",
@@ -90,7 +90,7 @@ export default function DecisionPage() {
           </div>
         )}
 
-        <p className="dp-sig">— Aditya</p>
+        <p className="dp-sig">— Ankit</p>
       </div>
     </div>
   );

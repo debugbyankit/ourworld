@@ -38,7 +38,7 @@ const SCENES = [
     type: "name_reveal",
     lines: [
       { text: "About a girl.", delay: 1000, size: "md", color: "soft" },
-      { text: "Dumboo.", delay: 1500, size: "xxl", color: "glow" },
+      { text: "Mina.", delay: 1500, size: "xxl", color: "glow" },
     ],
   },
   {
@@ -90,7 +90,7 @@ const SCENES = [
       { hate: "He hates cringe talks.", love: "But with her, he loves every one of them." },
       { hate: "He hates jealousy.", love: "Yet he gets jealous even of her female friends. Only for her." },
       { hate: "He hates waiting.", love: "But for her reply, he would wait all night." },
-      { hate: "He hates saying sorry.", love: "But he would say it first, just to see Dumboo smile." },
+      { hate: "He hates saying sorry.", love: "But he would say it first, just to see Mina smile." },
     ],
   },
   {
@@ -171,15 +171,15 @@ const SCENES = [
     duration: 0,
     type: "final_letter",
     paragraphs: [
-      "Dumboo.",
+      "Mina.",
       "I am not always good with words, so let me keep this simple and true.",
       "You are my favourite part of every day. Your smile fixes my mood, and your voice feels like home.",
       "I love the big moments with you, and the small silly ones even more.",
       "Yes, I get jealous. It is only because you matter so much to me.",
       "Whatever comes next, I want to face it with you, and be on your side through it.",
-      "Go eat something, Dumboo. And take care of yourself for me.",
-      "I love you, Dumboo.",
-      "Aditya 💕",
+      "Go eat something, Mina. And take care of yourself for me.",
+      "I love you, Mina.",
+      "Ankit 💕",
     ],
   },
   {
@@ -659,7 +659,7 @@ export default function LoveAnimationPage({ onDone }) {
           <div className="la-start-heart">💕</div>
           <h1 className="la-start-title">He made something for you.</h1>
           <p className="la-start-sub">Put your earphones in. Find a quiet moment.</p>
-          <p className="la-start-sub2">This one's just for you, Dumboo. 🤍</p>
+          <p className="la-start-sub2">This one's just for you, Mina. 🤍</p>
           <button
             className="la-start-btn"
             onClick={() => {

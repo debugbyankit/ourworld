@@ -20,7 +20,7 @@ const VIDEOS = [
   {
     url: "#", // Replace with your Cloudinary URL
     label: "What I really want to say 🤍",
-    from: "Aditya",
+    from: "Ankit",
   },
 ];
 
@@ -45,7 +45,7 @@ const SONGS = [
 
 const LETTER_LINES = [
   "Hey",
-  "Happy Birthday, Dumboo.",
+  "Happy Birthday, Mina.",
   "I wish I was there. I genuinely wish I was there, to see your face, to hear your voice, to be the first person you see today.",
   "But since I can't be, I built this.",
   "You've had a hard year. You've carried things no one your age should have to carry. And you did it bravely and I really am proud of u",
@@ -53,7 +53,7 @@ const LETTER_LINES = [
   "Whatever this year brings I'll be here.",
   "Always.",
   "Happy Birthday, Parvini. 🌸",
-  "— Aditya 💕",
+  "— Ankit 💕",
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -108,7 +108,7 @@ function ActArrival({ onNext }) {
         <div className="bd-cake">🎂</div>
         <h1 ref={titleRef} className="bd-main-title">
           Happy Birthday<br />
-          <span className="bd-name-glow">Dumboo</span>
+          <span className="bd-name-glow">Mina</span>
         </h1>
         <p ref={subRef} className="bd-arrival-sub">
           January 30th. The day you actually arrived in the world.<br />
@@ -399,12 +399,12 @@ function ActFinale({ onDone }) {
         <div className="bd-finale-cake">🎂✨🎂</div>
         <h1 className="bd-finale-title">
           Happy Birthday,<br />
-          <span className="bd-name-glow">Dumboo 💕</span>
+          <span className="bd-name-glow">Mina 💕</span>
         </h1>
         <p className="bd-finale-sub">
           From Greater Noida, with everything he has.
         </p>
-        <p className="bd-finale-sig">— Aditya 🤍</p>
+        <p className="bd-finale-sig">— Ankit 🤍</p>
 
         <button className="bd-done-btn" onClick={onDone}>
           <Heart size={16} fill="currentColor" />

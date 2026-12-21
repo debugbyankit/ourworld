@@ -11,10 +11,10 @@ const LOOKS = [
   { id: "rain", Icon: CloudRain, title: "Baarish aur tum", line: "Stay in. The rain can wait.", bg: "linear-gradient(165deg,#17232f,#3f5a6d)", accent: "#a9d6ea" },
   { id: "tape", Icon: Disc, title: "Our mixtape", line: "Side A is you. Side B is also you.", bg: "linear-gradient(140deg,#2b1420,#8c4434)", accent: "#f2c078" },
   { id: "photo", Icon: Camera, title: "My favourite frame", line: "31 August, and every day after.", bg: "linear-gradient(150deg,#4b3b45,#1f171d)", accent: "#a23e63" },
-  { id: "letter", Icon: Mail, title: "For Dumboo", line: "Open slowly. It's from my heart.", bg: "linear-gradient(150deg,#43101f,#99354f)", accent: "#8e2442" },
+  { id: "letter", Icon: Mail, title: "For Mina", line: "Open slowly. It's from my heart.", bg: "linear-gradient(150deg,#43101f,#99354f)", accent: "#8e2442" },
   { id: "sunset", Icon: Sun, title: "Ab hoga comeback", line: "One more evening, closer to you.", bg: "linear-gradient(#2d1850 0%,#c75b7a 62%,#ffb27a)", accent: "#ffd6a5" },
   { id: "heart", Icon: Heart, title: "Only yours", line: "Ab tyariii ho gayi hai.", bg: "radial-gradient(circle,#7d1f50,#21050f 75%)", accent: "#ff8fb3" },
-  { id: "chat", Icon: MessageCircle, title: "Aditya is waiting", line: "Come in, I have things to tell you.", bg: "linear-gradient(140deg,#102a3a,#33224a)", accent: "#8fe3cf" },
+  { id: "chat", Icon: MessageCircle, title: "Ankit is waiting", line: "Come in, I have things to tell you.", bg: "linear-gradient(140deg,#102a3a,#33224a)", accent: "#8fe3cf" },
 ];
 
 function pickLook() {
@@ -74,7 +74,7 @@ export default function LoginPage() {
     startMusic().catch(() => {}); // started by her tap, so the browser allows it
     try {
       await loginGirlfriend(nickname.trim(), startDate.trim());
-      toast.success("Hey Dumboo");
+      toast.success("Hey Mina");
       navigate("/");
     } catch (err) {
       stopMusic();

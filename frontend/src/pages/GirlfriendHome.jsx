@@ -129,7 +129,7 @@ const HERO_LINES = [
   "Ab hoga comeback. 🔥",
   "Shubh uthengeee, saath mein. ☀️",
   "Ab tyariii ho gayi hai. 💪",
-  "Dumboo, tu hai toh sab set hai. ❤️",
+  "Mina, tu hai toh sab set hai. ❤️",
   "Thoda ladenge, phir bhi saath rahenge. 🫶",
   "Har din tera, har comeback hamara. ✨",
 ];

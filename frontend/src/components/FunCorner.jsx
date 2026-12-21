@@ -2,7 +2,7 @@ import { useState } from "react";
 
 // Edit the words inside the quotes any time
 const MOODS = {
-  "😊 Happy": "Stay like this, Dumboo. Your smile is my favourite thing.",
+  "😊 Happy": "Stay like this, Mina. Your smile is my favourite thing.",
   "😢 Sad": "Come here. You don't have to be strong with me.",
   "😣 Stressed": "Breathe. One thing at a time. Ab hoga comeback.",
   "🥺 Missing you": "I'm missing you too. Send me a message right now.",
@@ -92,7 +92,7 @@ export default function FunCorner() {
   return (
     <section style={{ maxWidth: 720, margin: "0 auto", padding: 16, display: "grid", gap: 16 }}>
       <div style={card}>
-        <h2>{hello}, Dumboo</h2>
+        <h2>{hello}, Mina</h2>
         <p>{days === 0 ? "Happy birthday! 🎂" : `${days} days to your birthday 🎂`}</p>
       </div>
       <Picker title="How are you feeling?" items={MOODS} />
