@@ -89,27 +89,10 @@ const SCENES = [
     type: "hate_list",
     intro: "Fun facts about him. Things he genuinely hates.",
     items: [
-      {
-        hate: "He hates writing.",
-        love: "He wrote her a message every single day for months.",
-      },
-      {
-        hate: "He hates overdoing things.",
-        love: "He built her an entire website.",
-      },
-      {
-        hate: "He hates feeling like second place.",
-        love: "He put her first. Always. Without thinking twice.",
-      },
-      // {
-      //   hate: "He hates saying I love you first. Every time because he believes in mutual efforts",
-      //   love: "He says it anyway. Because it's true. Because she deserves to hear it. Because someone has to.",
-      // },
-      {
-        hate: "He hates being told he feels like a friend.",
-        love: "Friends dont come -6 inches closer",
-      },
-      
+      { hate: "He hates cringe talks.", love: "But with her, he loves every one of them." },
+      { hate: "He hates jealousy.", love: "Yet he gets jealous even of her female friends. Only for her." },
+      { hate: "He hates waiting.", love: "But for her reply, he would wait all night." },
+      { hate: "He hates saying sorry.", love: "But he would say it first, just to see Dumboo smile." },
     ],
   },
   {
