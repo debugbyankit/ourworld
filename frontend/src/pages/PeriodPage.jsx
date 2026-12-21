@@ -42,7 +42,7 @@ const PHASE_COLORS = {
 
 // Romantic messages per phase — from him
 const PHASE_MESSAGES = {
-  menstrual: "These days might feel heavy, babu. I wish I could sit beside you, make you tea, and just hold you. You don't have to be okay today. I've got you always 🤍",
+  menstrual: "These days might feel heavy, Dumboo. I wish I could sit beside you, make you tea, and just hold you. You don't have to be okay today. I've got you always 🤍",
   follicular: "You're glowing and you don't even know it. This is you coming back to yourself — and honestly? You were always the most beautiful thing in any room 🌸",
   ovulation: "You're at your absolute best this week, my love. Not that you ever need a reason to shine — you just do, always, effortlessly 🌟",
   luteal: "Your body is working so hard right now. Be gentle with yourself the way you're gentle with everyone else. You deserve that same softness, babu 🌙",

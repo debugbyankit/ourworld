@@ -19,7 +19,7 @@ const FINAL_PARAGRAPHS = [
   "That doesn't go away because we do.",
   "Thank you for September. Thank you for the Wednesday workshops and the WhatsApp trick and the first call and every hour after that. Thank you for saying my name at 2:30 in the morning like it meant something. Thank you for coming to meet me , Thank u for everything u did for me",
   "It meant everything.",
-  "Go live your life, babu. All of it. Fully.",
+  "Go live your life, Dumboo. All of it. Fully.",
   "I'll be okay. And so will you.",
   "— Aditya 🤍",
 ];

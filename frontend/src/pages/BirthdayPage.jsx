@@ -45,7 +45,7 @@ const SONGS = [
 
 const LETTER_LINES = [
   "Hey",
-  "Happy Birthday, babu.",
+  "Happy Birthday, Dumboo.",
   "I wish I was there. I genuinely wish I was there, to see your face, to hear your voice, to be the first person you see today.",
   "But since I can't be, I built this.",
   "You've had a hard year. You've carried things no one your age should have to carry. And you did it bravely and I really am proud of u",
