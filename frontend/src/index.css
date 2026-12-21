@@ -425,3 +425,21 @@ label {
     scroll-behavior: auto !important;
   }
 }
+/* romantic glow */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 77, 136, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(155, 80, 255, 0.30), transparent 45%),
+    radial-gradient(circle at 50% 95%, rgba(255, 120, 90, 0.28), transparent 55%);
+  animation: romanticGlow 10s ease-in-out infinite alternate;
+}
+@keyframes romanticGlow {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
