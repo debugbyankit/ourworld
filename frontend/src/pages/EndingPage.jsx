@@ -6,7 +6,7 @@ import "./EndingPage.css";
 const VIDEO_URL = "https://res.cloudinary.com/dglmkbwr3/video/upload/v1780815249/ending_vid_mko6in.mp4";
 
 const FINAL_PARAGRAPHS = [
-  "Vanshika.",
+  "Acchu.",
   "I made you promises. I meant every single one of them when I said them. I still do.",
   "But I've come to understand something that took me a long time to accept, some things are not in our hands. No matter how much we love, no matter how hard we try, some doors are simply not ours to open.",
   "And that's okay.",
@@ -14,7 +14,7 @@ const FINAL_PARAGRAPHS = [
   "You deserve that kind of peace.",
   "Whoever your future holds, I hope he sees you the way I see you. I hope he notices your eyes first. I hope your voice does to him what it did to me. I hope he builds things for you, not websites necessarily, but a life that makes you feel like you matter, because you do.",
   "I hope your parents are proud. I hope your home is warm. I hope your kids have your smile and your stubbornness and that particular laugh you have when something is genuinely funny.",
-  "I hope you are happy, Vanshika. Not performing happiness, actually, quietly, deeply happy.",
+  "I hope you are happy, Acchu. Not performing happiness, actually, quietly, deeply happy.",
   "This website was everything I knew how to give you. Every page, every message, every feature, all of it was just me trying to say: you are worth this much effort. You always were.",
   "That doesn't go away because we do.",
   "Thank you for September. Thank you for the Wednesday workshops and the WhatsApp trick and the first call and every hour after that. Thank you for saying my name at 2:30 in the morning like it meant something. Thank you for coming to meet me , Thank u for everything u did for me",
@@ -249,7 +249,7 @@ export default function EndingPage() {
         <div className="ep-closed-inner">
           <p className="ep-closed-icon">🌸</p>
           <p className="ep-closed-text">
-            Go live your life, Vanshika.
+            Go live your life, Acchu.
           </p>
           <p className="ep-closed-sub">
             All of it. Fully. 🤍

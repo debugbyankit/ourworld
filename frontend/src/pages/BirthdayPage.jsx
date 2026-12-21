@@ -108,10 +108,10 @@ function ActArrival({ onNext }) {
         <div className="bd-cake">🎂</div>
         <h1 ref={titleRef} className="bd-main-title">
           Happy Birthday<br />
-          <span className="bd-name-glow">Vanshii</span>
+          <span className="bd-name-glow">Dumboo</span>
         </h1>
         <p ref={subRef} className="bd-arrival-sub">
-          July 7th. The day you actually arrived in the world.<br />
+          January 30th. The day you actually arrived in the world.<br />
           glad you did. 💕 <br />
         </p>
         <button ref={btnRef} className="bd-start-btn" onClick={onNext}>
@@ -399,7 +399,7 @@ function ActFinale({ onDone }) {
         <div className="bd-finale-cake">🎂✨🎂</div>
         <h1 className="bd-finale-title">
           Happy Birthday,<br />
-          <span className="bd-name-glow">Vanshika 💕</span>
+          <span className="bd-name-glow">Dumboo 💕</span>
         </h1>
         <p className="bd-finale-sub">
           From Greater Noida, with everything he has.

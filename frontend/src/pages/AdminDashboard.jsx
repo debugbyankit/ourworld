@@ -719,14 +719,14 @@ function BirthdayPanel() {
         text={
           enabled
             ? "She'll see the full birthday experience when she opens the site."
-            : "Toggle on before she opens the site on July 7th."
+            : "Toggle on before she opens the site on January 30th."
         }
         btnLabel={enabled ? "Turn Off" : "🎂 Activate"}
       />
 
       <div className="info-strip info-strip-block">
         <p className="info-strip-title">
-          Before July 7th — replace placeholders in BirthdayPage.jsx:
+          Before January 30th — replace placeholders in BirthdayPage.jsx:
         </p>
         <ul>
           <li>PHOTOS array — your Cloudinary photo URLs + captions</li>
@@ -1644,7 +1644,7 @@ function SettingsPanel() {
             onChange={(e) =>
               setS((f) => ({ ...f, coupleNames: e.target.value }))
             }
-            placeholder="e.g. Ahtsham & Vanshi"
+            placeholder="e.g. Me & Acchu"
           />
         </div>
         <div>

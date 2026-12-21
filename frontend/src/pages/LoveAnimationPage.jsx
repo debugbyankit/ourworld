@@ -38,7 +38,7 @@ const SCENES = [
     type: "name_reveal",
     lines: [
       { text: "About a girl.", delay: 1000, size: "md", color: "soft" },
-      { text: "Vanshika.", delay: 1500, size: "xxl", color: "glow" },
+      { text: "Acchu.", delay: 1500, size: "xxl", color: "glow" },
       { text: "Parvini.", delay: 4000, size: "xl", color: "rose" },
     ],
   },
@@ -191,7 +191,7 @@ const SCENES = [
     duration: 0,
     type: "final_letter",
     paragraphs: [
-      "Vanshika.",
+      "Acchu.",
       "The world just did something unfair to you. And I know you're sitting somewhere right now carrying it quietly, the way you carry everything, without making a sound, without letting anyone see how heavy it actually is.",
       "I see it.",
       "I want you to know something, and I need you to really hear it:",

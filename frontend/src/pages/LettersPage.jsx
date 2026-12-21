@@ -13,7 +13,7 @@ const LETTERS = [
     title: "Talking To You",
     quote: "Some people enter a room. You entered my entire world.",
     body: [
-      "Vanshika,",
+      "Acchu,",
     
       "I don't even know why I'm writing this. I just couldn't sleep and I didn't want to scroll my phone like an idiot so here I am. Talking to you. Even though you're not here.",
 
