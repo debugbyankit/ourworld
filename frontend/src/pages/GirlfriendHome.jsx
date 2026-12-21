@@ -122,18 +122,31 @@ const Counter = () => {
   );
 };
 
+// Lines that change on the home page every few seconds
+const HERO_LINES = [
+  "Ab hoga comeback. 🔥",
+  "Shubh uthengeee, saath mein. ☀️",
+  "Ab tyariii ho gayi hai. 💪",
+  "Dumboo, tu hai toh sab set hai. ❤️",
+  "Thoda ladenge, phir bhi saath rahenge. 🫶",
+  "Har din tera, har comeback hamara. ✨",
+];
+
 export default function GirlfriendHome() {
+  const [lineIndex, setLineIndex] = useState(0);
+  useEffect(() => {
+    const id = setInterval(
+      () => setLineIndex((i) => (i + 1) % HERO_LINES.length),
+      4000,
+    );
+    return () => clearInterval(id);
+  }, []);
   const { settings } = useTheme();
   const counterOn = true;
   const [messages, setMessages] = useState([]);
   const [todayMsg, setTodayMsg] = useState(null);
   const startDate = settings?.startDate || "2026-01-29";
   const counter = useCounter(startDate);
-
-  const greeting = () => {
-    // return "Those were the best days of my life, you know. I wonder if you're still here sometimes. 🫶";
-    return "My Dumboo, you make every day feel special. I will always choose you. ❤️";
-  };
 
   useEffect(() => {
     api
@@ -166,7 +179,9 @@ export default function GirlfriendHome() {
               <img className="home-logo" src="/images/logo.png" alt="" />
             </span> */}
           {/* </div> */}
-          <h1 className="hero-greeting">{greeting()}</h1>
+          <h1 key={lineIndex} className="hero-greeting fade-in">
+            {HERO_LINES[lineIndex]}
+          </h1>
           <p className="hero-tagline">
             {/* {settings?.heroMessage || "Every moment with you is a treasure."} */}
           </p>
