@@ -26,8 +26,11 @@ export function AuthProvider({ children }) {
     return res.data;
   };
 
-  const loginGirlfriend = async (nickname, startDate) => {
-    const res = await api.post("/auth/girlfriend", { nickname, startDate });
+  // New style: loginGirlfriend({ answers: { [questionId]: "her answer" } })
+  // Old style still works: loginGirlfriend(nickname, startDate)
+  const loginGirlfriend = async (a, b) => {
+    const body = a && typeof a === "object" ? a : { nickname: a, startDate: b };
+    const res = await api.post("/auth/girlfriend", body);
     localStorage.setItem("token", res.data.token);
     setUser({ userId: res.data.userId, role: "girlfriend" });
     return res.data;

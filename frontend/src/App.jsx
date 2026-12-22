@@ -22,6 +22,7 @@ import SubjectPage from "./pages/SubjectPage";
 import TopicPage from "./pages/TopicPage";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminContent from "./pages/AdminContent";
 import NotFoundPage from "./pages/NotFoundPage";
 
 import BooksPage from "./pages/BooksPage";
@@ -197,6 +198,7 @@ function AppRoutes() {
 
         {/* Admin */}
         <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/admin/content" element={<ProtectedRoute role="admin"><AdminContent /></ProtectedRoute>} />
 
 
         {/* Fallback */}

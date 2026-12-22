@@ -404,3 +404,9 @@ model StreakMilestone {
 
   @@unique([userId, milestone])
 }
+
+model SiteContent {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

@@ -23,6 +23,7 @@ import streakRoutes from "./routes/streak.js";
 import capsuleRoutes from "./routes/capsules.js";
 import memeRoutes from "./routes/memes.js";
 import adminDiaryRoutes from "./routes/adminDiary.js";
+import contentRoutes from "./routes/content.js";
 import { buildAllowedOrigins, corsOrigin } from "./utils/cors.js";
 
 
@@ -67,6 +68,7 @@ app.use("/api/chat", chatRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/extras", extrasRoutes);
+app.use("/api/content", contentRoutes);
 app.use("/api", routes);
 app.use("/api/study", studyRoutes);
 app.use("/api/period", periodRoutes);

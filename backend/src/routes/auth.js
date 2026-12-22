@@ -2,6 +2,7 @@ import { Router } from "express";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import prisma from "../utils/prisma.js";
+import { loadLoginQuestions, norm } from "../utils/loginQuestions.js";
 
 const router = Router();
 
@@ -70,24 +71,28 @@ router.post("/admin", async (req, res) => {
   res.json({ token: sign(user, "admin"), role: "admin", userId: user.id });
 });
 
-// ── Girlfriend login (answers) ──────────────────────────────────
+// ── Girlfriend login (questions + answers) ──────────────────────
+// The questions and answers are edited in the admin panel (Admin → Content).
+// Until some are saved there, GIRLFRIEND_SECRET_NAME and GIRLFRIEND_START_DATE
+// from the environment are used, exactly as before.
 router.post("/girlfriend", async (req, res) => {
-  const { nickname, startDate } = req.body || {};
-
   const key = `gf:${req.ip}`;
   const wait = lockedFor(key, 5);
   if (wait > 0) return tooMany(res, wait);
 
-  // Both answers must be set in the environment (no defaults are kept in the code)
-  const expectedNickname = (process.env.GIRLFRIEND_SECRET_NAME || "").toLowerCase();
-  const expectedDate = process.env.GIRLFRIEND_START_DATE || "";
-  if (!expectedNickname || !expectedDate) {
+  const questions = await loadLoginQuestions();
+  if (!questions.length) {
     return res.status(503).json({ error: "Login with answers is not set up. Open this site from NotesHub instead." });
   }
 
-  const okName = same(String(nickname ?? "").toLowerCase().trim(), expectedNickname);
-  const okDate = same(String(startDate ?? "").trim(), expectedDate);
-  if (!okName || !okDate) {
+  const { answers, nickname, startDate } = req.body || {};
+  const legacy = [nickname, startDate]; // old login form: name, then date
+  const results = questions.map((q, i) => {
+    const given = answers && typeof answers === "object" ? answers[q.id] : legacy[i];
+    return same(norm(given, q.type), norm(q.answer, q.type));
+  });
+
+  if (!results.every(Boolean)) {
     noteFail(key);
     return res.status(401).json({ error: "Hmm... that doesn't seem right 💔" });
   }
