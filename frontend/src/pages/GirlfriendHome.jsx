@@ -7,6 +7,9 @@ import "./GirlfriendHome.css";
 // import StreakWidget from "./StreakWidget.jsx";
 import { EndingTrigger } from "./EndingPage";
 import FunCorner from "../components/FunCorner";
+import Wallpaper from "../components/Wallpaper";
+import { useContent } from "../hooks/useContent";
+import "./HomeTheme.css";
 import { startMusic } from "../utils/music";
 
 function useCounter(startDate) {
@@ -136,6 +139,9 @@ const HERO_LINES = [
 
 export default function GirlfriendHome() {
   const [lineIndex, setLineIndex] = useState(0);
+  const savedLines = useContent("heroLines", null);
+  const editedLines = Array.isArray(savedLines) ? savedLines.map((l) => l && l.text).filter(Boolean) : [];
+  const HERO = editedLines.length ? editedLines : HERO_LINES;
   // Coming from NotesHub there is no login tap, so start on her first touch
   useEffect(() => {
     const go = () => startMusic().catch(() => {});
@@ -144,7 +150,7 @@ export default function GirlfriendHome() {
   }, []);
   useEffect(() => {
     const id = setInterval(
-      () => setLineIndex((i) => (i + 1) % HERO_LINES.length),
+      () => setLineIndex((i) => i + 1),
       4000,
     );
     return () => clearInterval(id);
@@ -176,6 +182,7 @@ export default function GirlfriendHome() {
 
   return (
     <div className="home-page">
+      <Wallpaper petals={false} layer={-1} />
       <Navbar />
 
       {/* Hero */}
@@ -188,7 +195,7 @@ export default function GirlfriendHome() {
             </span> */}
           {/* </div> */}
           <h1 key={lineIndex} className="hero-greeting fade-in">
-            {HERO_LINES[lineIndex]}
+            {HERO[lineIndex % HERO.length]}
           </h1>
           <p className="hero-tagline">
             {/* {settings?.heroMessage || "Every moment with you is a treasure."} */}

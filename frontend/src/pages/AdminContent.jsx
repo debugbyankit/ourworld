@@ -6,21 +6,97 @@ import { loadContent } from "../hooks/useContent";
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 
-// To make something else editable, add a section here AND its key to
-// LIST_KEYS / OBJECT_KEYS in backend/src/routes/content.js.
+const ICONS = ["Heart", "MessageCircle", "NotebookPen", "Music2", "Camera", "Gift", "Activity", "Book", "Star", "Sparkles", "BookHeart", "Flame", "Laugh", "Feather", "GraduationCap", "Moon", "Sun", "Mail"];
+const YES_NO = ["yes", "no"];
+
+// To make something else editable: add a section here, its key to SCHEMA in
+// backend/src/routes/content.js, and use useContent("<key>") where it is shown.
 const SECTIONS = [
   {
+    key: "navLinks",
+    title: "Menu bar buttons",
+    help: "Every button in the top bar and in the “More” list. Link can be a page on this site (/diary, /music, /p/our-story…) or a full https:// link, which opens in a new tab. Pages that exist: /, /chat, /diary, /music, /memories, /capsules, /period, /books, /his-diary, /letters, /memes, /bucket, /wishlist, /streak. Use “Move up/down” to change the order.",
+    blank: () => ({ label: "", to: "", icon: "Heart", area: "main", show: "yes" }),
+    fields: [
+      { name: "label", label: "Button name", placeholder: "Our story" },
+      { name: "to", label: "Link", placeholder: "/p/our-story or https://…" },
+      { name: "icon", label: "Icon", type: "select", options: ICONS },
+      { name: "area", label: "Where", type: "select", options: ["main", "more"] },
+      { name: "show", label: "Show it", type: "select", options: YES_NO },
+    ],
+  },
+  {
+    key: "heroLines",
+    title: "Home headline lines",
+    help: "The big line at the top of her home page. They change every few seconds, in this order.",
+    blank: () => ({ text: "" }),
+    fields: [{ name: "text", label: "Line", placeholder: "Ab hoga comeback. 🔥" }],
+  },
+  {
+    key: "moodMessages",
+    title: "Mood buttons",
+    help: "The “How are you feeling?” buttons and the message shown after she taps one. Put an emoji in the mood name if you like.",
+    blank: () => ({ mood: "", text: "" }),
+    fields: [
+      { name: "mood", label: "Button", placeholder: "😊 Happy" },
+      { name: "text", label: "Message", type: "textarea" },
+    ],
+  },
+  {
+    key: "openWhen",
+    title: "Open when… letters",
+    help: "Each row is a button and the letter behind it.",
+    blank: () => ({ title: "", text: "" }),
+    fields: [
+      { name: "title", label: "Button", placeholder: "Open when you can't sleep" },
+      { name: "text", label: "Letter", type: "textarea" },
+    ],
+  },
+  {
+    key: "spinPlans",
+    title: "Spin the wheel: plans",
+    help: "One plan is picked at random when she presses Spin.",
+    blank: () => ({ text: "" }),
+    fields: [{ name: "text", label: "Plan", placeholder: "Snap call 📸" }],
+  },
+  {
+    key: "scratchPrizes",
+    title: "Scratch card prizes",
+    help: "One prize is hidden under the scratch card each time she opens the page.",
+    blank: () => ({ text: "" }),
+    fields: [{ name: "text", label: "Prize", placeholder: "You won a surprise snap from me 📸" }],
+  },
+  {
     key: "siteConfig",
-    title: "Site text and look",
-    help: "Wording on the login page and how the wallpaper behaves.",
+    title: "Names, wording and switches",
+    help: "Small texts used across the site, and on/off switches for the blocks on her home page. A block with no rows in its list above is hidden anyway.",
     object: true,
     fields: [
-      { name: "herName", label: "Her name (used in greetings)", placeholder: "Mina" },
-      { name: "loginTitle", label: "Login headline", placeholder: "Hey, you." },
-      { name: "loginSubtitle", label: "Login sub-line", placeholder: "Answer these, and the door opens." },
-      { name: "buttonText", label: "Login button", placeholder: "Come in" },
-      { name: "wallpaperMode", label: "Wallpaper", type: "select", options: ["random", "first"] },
+      { group: "Names" },
+      { name: "herName", label: "Her name (greetings)", placeholder: "Mina" },
+      { name: "logoText", label: "Site name in the top bar", placeholder: "OURCHITCHAT" },
+      { name: "birthday", label: "Her birthday, month-day (MM-DD)", placeholder: "01-30" },
+      { group: "Login page" },
+      { name: "loginTitle", label: "Headline", placeholder: "Hey, you." },
+      { name: "loginSubtitle", label: "Sub-line", placeholder: "Answer these, and the door opens." },
+      { name: "buttonText", label: "Button", placeholder: "Come in" },
+      { group: "Wallpaper" },
+      { name: "wallpaperMode", label: "Which wallpaper", type: "select", options: ["random", "first"] },
       { name: "overlay", label: "Darkness over the wallpaper (0 to 0.85)", type: "number", step: 0.05, min: 0, max: 0.85, placeholder: "0.35" },
+      { group: "Home page: greeting card" },
+      { name: "greetingMorning", label: "Before noon", placeholder: "Good morning ☀️" },
+      { name: "greetingAfternoon", label: "Noon to 6 pm", placeholder: "Good afternoon 🌸" },
+      { name: "greetingEvening", label: "After 6 pm", placeholder: "Good evening 🌙" },
+      { group: "Home page: blocks" },
+      { name: "moodTitle", label: "Mood block title" },
+      { name: "showMood", label: "Show the mood block", type: "select", options: YES_NO },
+      { name: "openWhenTitle", label: "Open-when block title" },
+      { name: "showOpenWhen", label: "Show the open-when block", type: "select", options: YES_NO },
+      { name: "spinTitle", label: "Spin block title" },
+      { name: "showSpin", label: "Show the spin block", type: "select", options: YES_NO },
+      { name: "scratchTitle", label: "Scratch card title" },
+      { name: "scratchNote", label: "Line under the scratch card" },
+      { name: "showScratch", label: "Show the scratch card", type: "select", options: YES_NO },
     ],
   },
   {
@@ -37,7 +113,7 @@ const SECTIONS = [
   {
     key: "wallpapers",
     title: "Wallpapers",
-    help: "Paste direct image links (Cloudinary, imgbb…). One is picked each visit. With none added, built-in gradient scenes are used.",
+    help: "Paste direct image links (Cloudinary, imgbb…). One is picked each visit, on the login page and the home page. With none added, built-in gradient scenes are used.",
     blank: () => ({ label: "", url: "" }),
     fields: [
       { name: "label", label: "Name", placeholder: "Sunset at the beach" },
@@ -46,31 +122,17 @@ const SECTIONS = [
     preview: "url",
   },
   {
-    key: "funFacts",
-    title: "Fun facts",
-    help: "Short lines shown on her home page.",
-    blank: () => ({ text: "" }),
-    fields: [{ name: "text", label: "Fact", type: "textarea" }],
-  },
-  {
-    key: "moodMessages",
-    title: "Mood messages",
-    help: "What she reads after tapping a mood (Happy, Sad, Stressed, Missing you…).",
-    blank: () => ({ mood: "", text: "" }),
+    key: "customPages",
+    title: "Your own pages",
+    help: "Write a new page here, then add a menu button above that links to /p/ followed by the page address (for example /p/our-story).",
+    blank: () => ({ slug: "", title: "", body: "", image: "" }),
     fields: [
-      { name: "mood", label: "Mood", placeholder: "Happy" },
-      { name: "text", label: "Message", type: "textarea" },
+      { name: "slug", label: "Page address (letters, numbers, dashes)", placeholder: "our-story" },
+      { name: "title", label: "Title", placeholder: "Our story" },
+      { name: "body", label: "Text", type: "textarea" },
+      { name: "image", label: "Picture link (optional)", placeholder: "https://…" },
     ],
-  },
-  {
-    key: "openWhen",
-    title: "Open when… letters",
-    help: "The “Open when…” buttons and the letter behind each.",
-    blank: () => ({ title: "", text: "" }),
-    fields: [
-      { name: "title", label: "Button title", placeholder: "Open when you can't sleep" },
-      { name: "text", label: "Letter", type: "textarea" },
-    ],
+    preview: "image",
   },
 ];
 
@@ -78,9 +140,12 @@ const CSS = `
 .ac{max-width:820px;margin:0 auto;padding:24px 16px 80px;color:var(--ink)}
 .ac-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .ac h1{font-size:1.6rem}
+.ac-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ac-jump a{font-size:.85rem;padding:6px 12px;border:1px solid var(--border-strong);border-radius:999px;color:var(--ink-soft)}
 .ac-sec{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
 .ac-sec h2{font-size:1.2rem;margin-bottom:6px}
-.ac-help{color:var(--ink-soft);font-size:.9rem;margin-bottom:16px;max-width:64ch}
+.ac-sec h3{font-size:.95rem;margin:14px 0 2px;color:var(--ink-soft)}
+.ac-help{color:var(--ink-soft);font-size:.9rem;margin-bottom:16px;max-width:68ch}
 .ac-row{display:grid;gap:12px;padding:14px;margin-bottom:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
 .ac-row label{text-transform:none;letter-spacing:0;font-size:.82rem;margin-bottom:4px}
 .ac-tools{display:flex;gap:8px;flex-wrap:wrap}
@@ -105,7 +170,8 @@ function Field({ f, value, onChange }) {
   return <input type="text" {...common} />;
 }
 
-export default function AdminContent() {
+// <AdminContent embedded /> is used as a tab inside the admin dashboard.
+export default function AdminContent({ embedded = false }) {
   const [data, setData] = useState(null);
   const [saving, setSaving] = useState("");
   const [failed, setFailed] = useState(false);
@@ -126,6 +192,9 @@ export default function AdminContent() {
       const value = s.object ? data[s.key] || {} : list(s.key);
       await api.put(`/content/${s.key}`, { value });
       await loadContent(true);
+      // show what the server actually kept (blank rows are removed)
+      const fresh = await api.get("/content/admin");
+      setData(fresh.data);
       toast.success(`${s.title} saved`);
     } catch (err) {
       toast.error(err.response?.data?.error || "Could not save");
@@ -143,27 +212,34 @@ export default function AdminContent() {
   };
 
   return (
-    <div className="ac">
+    <div className="ac" style={embedded ? { padding: 0, maxWidth: "none" } : undefined}>
       <style>{CSS}</style>
       <div className="ac-top">
         <h1>Edit the site</h1>
-        <Link to="/admin">← Back to admin</Link>
+        {!embedded && <Link to="/admin">← Back to admin</Link>}
       </div>
-      <p className="ac-help">Change something, then press Save under that section. It goes live straight away.</p>
+      <p className="ac-help">Change something, then press Save under that section. It goes live straight away. Each section saves on its own.</p>
+      <nav className="ac-jump">
+        {SECTIONS.map((s) => <a key={s.key} href={`#sec-${s.key}`}>{s.title}</a>)}
+      </nav>
 
       {SECTIONS.map((s) => (
-        <section className="ac-sec" key={s.key}>
+        <section className="ac-sec" key={s.key} id={`sec-${s.key}`}>
           <h2>{s.title}</h2>
           <p className="ac-help">{s.help}</p>
 
           {s.object ? (
             <div className="ac-row">
-              {s.fields.map((f) => (
-                <div key={f.name}>
-                  <label>{f.label}</label>
-                  <Field f={f} value={(data[s.key] || {})[f.name]} onChange={(v) => set(s.key, { ...(data[s.key] || {}), [f.name]: v })} />
-                </div>
-              ))}
+              {s.fields.map((f, i) =>
+                f.group ? (
+                  <h3 key={f.group + i}>{f.group}</h3>
+                ) : (
+                  <div key={f.name}>
+                    <label>{f.label}</label>
+                    <Field f={f} value={(data[s.key] || {})[f.name]} onChange={(v) => set(s.key, { ...(data[s.key] || {}), [f.name]: v })} />
+                  </div>
+                )
+              )}
             </div>
           ) : (
             <>

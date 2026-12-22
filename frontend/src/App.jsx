@@ -24,6 +24,7 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminContent from "./pages/AdminContent";
 import NotFoundPage from "./pages/NotFoundPage";
+import CustomPage from "./pages/CustomPage";
 
 import BooksPage from "./pages/BooksPage";
 
@@ -190,6 +191,7 @@ function AppRoutes() {
         <Route path="/letters" element={<ProtectedRoute><LettersPage /></ProtectedRoute>} />
 
         <Route path="/streak" element={<ProtectedRoute><StreakPage /></ProtectedRoute>} />
+        <Route path="/p/:slug" element={<ProtectedRoute><CustomPage /></ProtectedRoute>} />
 
         {/* Study Corner */}
         {/* <Route path="/study" element={<ProtectedRoute><StudyPage /></ProtectedRoute>} />

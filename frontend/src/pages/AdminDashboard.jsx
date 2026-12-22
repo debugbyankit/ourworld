@@ -31,6 +31,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import AdminStudyPanel from "../components/AdminStudyPanel";
 import StreakWidget from "./StreakWidget.jsx";
 import HisLettersPage from "./HisLettersPage.jsx";
+import AdminContent from "./AdminContent";
 
 const TABS = [
   { key: "overview", label: "Overview", icon: <BarChart2 size={16} /> },
@@ -53,6 +54,7 @@ const TABS = [
   { key: "lovefilm", label: "Love Animation", icon: <Heart size={16} /> },
 
   { key: "themes", label: "Themes", icon: <Palette size={16} /> },
+  { key: "content", label: "Edit site", icon: <Palette size={16} /> },
   { key: "settings", label: "Settings", icon: <Settings size={16} /> },
 ];
 
@@ -1792,6 +1794,7 @@ export default function AdminDashboard() {
         {/* {tab === "period" && <PeriodAdminPanel />} */}
         {/* {tab === "period" && <PeriodTrackerPage />} */}
         {tab === "settings" && <SettingsPanel />}
+        {tab === "content" && <AdminContent embedded />}
         {tab === "restore" && <RestorePanel />}
         {tab === "capsules" && <CapsulesPanel />}
         {tab === "study" && <AdminStudyPanel />}

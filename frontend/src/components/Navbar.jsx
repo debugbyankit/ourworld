@@ -1,41 +1,49 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { useContent } from "../hooks/useContent";
 import {
   Heart, Book, Music2, MessageCircle, Camera,
   Menu, X, LogOut, Settings, Star, Gift,
   Feather, GraduationCap, Activity, Flame,
   Laugh, ChevronDown, NotebookPen, MoreHorizontal,
-  BookHeart, Sparkles
+  BookHeart, Sparkles, Moon, Sun, Mail
 } from "lucide-react";
 import "./Navbar.css";
 
-// Primary links — always visible in navbar
-const PRIMARY_LINKS = [
-  { to: "/",        icon: Heart,         label: "Home"    },
-  { to: "/chat",    icon: MessageCircle, label: "Chat"    },
-  { to: "/diary",   icon: NotebookPen,   label: "Diary"   },
-  // { to: "/memes",   icon: Laugh,         label: "Memes"   },
-  { to: "/music",   icon: Music2,        label: "Music"   },
-];
+// Icons the admin panel can pick from (names must match Admin → Edit site)
+const ICONS = {
+  Heart, MessageCircle, NotebookPen, Music2, Camera, Gift, Activity, Book,
+  Star, Sparkles, BookHeart, Flame, Laugh, Feather, GraduationCap, Moon, Sun, Mail,
+};
 
-// Secondary links — shown in "More" dropdown
-const MORE_LINKS = [
-  { to: "/memories",  icon: Camera,        label: "Memories"    },
-  // { to: "/bucket",    icon: Sparkles,      label: "Bucket List" },
-  // { to: "/wishlist",  icon: Gift,          label: "Wishlist"    },
-  { to: "/capsules",  icon: Gift,          label: "Capsules"    },
-  { to: "/period",    icon: Activity,      label: "Cycle"       },
-  { to: "/books",     icon: Book,          label: "Books"       },
-  // { to: "/streak",    icon: Flame,         label: "Streak"      },
-  // { to: "/letters",   icon: BookHeart,     label: "Our Story"   },
-  // { to: "/study",     icon: GraduationCap, label: "Study"       },
-  // { to: "/reassure",  icon: Heart,         label: "Just for You"},
+// Used only if the menu can't be loaded. The real list is edited in Admin → Edit site.
+const DEFAULT_LINKS = [
+  { to: "/", icon: "Heart", label: "Home", area: "main" },
+  { to: "/chat", icon: "MessageCircle", label: "Chat", area: "main" },
+  { to: "/diary", icon: "NotebookPen", label: "Diary", area: "main" },
+  { to: "/music", icon: "Music2", label: "Music", area: "main" },
+  { to: "/memories", icon: "Camera", label: "Memories", area: "more" },
+  { to: "/capsules", icon: "Gift", label: "Capsules", area: "more" },
+  { to: "/period", icon: "Activity", label: "Cycle", area: "more" },
+  { to: "/books", icon: "Book", label: "Books", area: "more" },
 ];
 
 // Link back to the NotesHub chat (set VITE_CHAT_URL to turn it on)
 const CHAT_URL = (import.meta.env.VITE_CHAT_URL || "").replace(/\/+$/, "");
 const chatHref = CHAT_URL ? `${CHAT_URL}/?stay=1` : "";
+
+// A link to a page on this site, or to another website (opens in a new tab)
+function NavAnchor({ item, className, onClick, children }) {
+  if (item.external) {
+    return (
+      <a href={item.to} className={className} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
+  return <Link to={item.to} className={className} onClick={onClick}>{children}</Link>;
+}
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -45,10 +53,21 @@ export default function Navbar() {
   const [moreOpen, setMoreOpen]     = useState(false);
   const moreRef = useRef(null);
 
+  const saved = useContent("navLinks", null);
+  const cfg = useContent("siteConfig", {});
+  const logoText = cfg?.logoText || "OURCHITCHAT";
+
+  const source = Array.isArray(saved) && saved.length ? saved : DEFAULT_LINKS;
+  const items = source
+    .filter((l) => l && l.label && l.to && l.show !== "no")
+    .map((l) => ({ ...l, Icon: ICONS[l.icon] || Heart, external: /^https?:\/\//i.test(l.to) }));
+  const PRIMARY_LINKS = items.filter((l) => l.area !== "more");
+  const MORE_LINKS = items.filter((l) => l.area === "more");
+
   const handleLogout = () => { logout(); navigate("/login"); };
 
-  const isActive = (to) =>
-    to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
+  const isActive = (item) =>
+    item.external ? false : item.to === "/" ? location.pathname === "/" : location.pathname.startsWith(item.to);
 
   // Close "more" dropdown on outside click
   useEffect(() => {
@@ -67,30 +86,27 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  const isMoreActive = MORE_LINKS.some(l => isActive(l.to));
+  const isMoreActive = MORE_LINKS.some(isActive);
 
   return (
     <>
       <nav className="navbar">
         {/* Logo */}
         <Link to="/" className="navbar-logo">
-          {/* <div className="logo-icon-wrap">
-            <Heart size={14} fill="currentColor" />
-          </div> */}
-          <span className="logo-text">OURCHITCHAT</span>
+          <span className="logo-text">{logoText}</span>
         </Link>
 
         {/* Desktop primary links */}
         <div className="navbar-links hide-mobile">
-          {PRIMARY_LINKS.map(({ to, icon: Icon, label }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`nav-link ${isActive(to) ? "active" : ""}`}
+          {PRIMARY_LINKS.map((item) => (
+            <NavAnchor
+              key={item.label + item.to}
+              item={item}
+              className={`nav-link ${isActive(item) ? "active" : ""}`}
             >
-              <Icon size={15} strokeWidth={isActive(to) ? 2.5 : 1.8} />
-              <span>{label}</span>
-            </Link>
+              <item.Icon size={15} strokeWidth={isActive(item) ? 2.5 : 1.8} />
+              <span>{item.label}</span>
+            </NavAnchor>
           ))}
 
           {/* More dropdown */}
@@ -110,16 +126,16 @@ export default function Navbar() {
             {moreOpen && (
               <div className="more-dropdown">
                 <p className="more-dropdown-label">More pages 🌸</p>
-                {MORE_LINKS.map(({ to, icon: Icon, label }) => (
-                  <Link
-                    key={to}
-                    to={to}
-                    className={`more-link ${isActive(to) ? "active" : ""}`}
+                {MORE_LINKS.map((item) => (
+                  <NavAnchor
+                    key={item.label + item.to}
+                    item={item}
+                    className={`more-link ${isActive(item) ? "active" : ""}`}
                     onClick={() => setMoreOpen(false)}
                   >
-                    <Icon size={16} strokeWidth={1.8} />
-                    <span>{label}</span>
-                  </Link>
+                    <item.Icon size={16} strokeWidth={1.8} />
+                    <span>{item.label}</span>
+                  </NavAnchor>
                 ))}
                 {user?.role === "admin" && (
                   <Link to="/admin" className="more-link" onClick={() => setMoreOpen(false)}>
@@ -139,7 +155,7 @@ export default function Navbar() {
               <span>💬 Chat</span>
             </a>
           )}
-         
+
           <button className="nav-logout hide-mobile" onClick={handleLogout} title="Logout">
             <LogOut size={15} />
             <span>Logout</span>
@@ -160,29 +176,31 @@ export default function Navbar() {
           <div className="mobile-drawer" onClick={e => e.stopPropagation()}>
             <div className="mobile-drawer-scroll">
               <p className="mobile-section-label">Main</p>
-              {PRIMARY_LINKS.map(({ to, icon: Icon, label }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  className={`mobile-link ${isActive(to) ? "active" : ""}`}
+              {PRIMARY_LINKS.map((item) => (
+                <NavAnchor
+                  key={item.label + item.to}
+                  item={item}
+                  className={`mobile-link ${isActive(item) ? "active" : ""}`}
                   onClick={() => setMobileOpen(false)}
                 >
-                  <Icon size={18} strokeWidth={1.8} />
-                  <span>{label}</span>
-                </Link>
+                  <item.Icon size={18} strokeWidth={1.8} />
+                  <span>{item.label}</span>
+                </NavAnchor>
               ))}
 
-              <p className="mobile-section-label" style={{ marginTop: 12 }}>More</p>
-              {MORE_LINKS.map(({ to, icon: Icon, label }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  className={`mobile-link ${isActive(to) ? "active" : ""}`}
+              {MORE_LINKS.length > 0 && (
+                <p className="mobile-section-label" style={{ marginTop: 12 }}>More</p>
+              )}
+              {MORE_LINKS.map((item) => (
+                <NavAnchor
+                  key={item.label + item.to}
+                  item={item}
+                  className={`mobile-link ${isActive(item) ? "active" : ""}`}
                   onClick={() => setMobileOpen(false)}
                 >
-                  <Icon size={18} strokeWidth={1.8} />
-                  <span>{label}</span>
-                </Link>
+                  <item.Icon size={18} strokeWidth={1.8} />
+                  <span>{item.label}</span>
+                </NavAnchor>
               ))}
 
               {user?.role === "admin" && (

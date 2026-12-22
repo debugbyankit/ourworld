@@ -34,7 +34,7 @@ const CSS = `
 // Full-screen background. Picks one wallpaper per visit (or always the first,
 // if the admin chose that). Place it first inside a page and put the page's
 // content in an element with position:relative and z-index:1.
-export default function Wallpaper({ petals = true, dim }) {
+export default function Wallpaper({ petals = true, dim, layer = 0 }) {
   const list = useContent("wallpapers", []);
   const cfg = useContent("siteConfig", {});
   const seed = useRef(Math.random());
@@ -48,7 +48,7 @@ export default function Wallpaper({ petals = true, dim }) {
   const bg = pick.url ? `url(${JSON.stringify(pick.url.trim())}) center / cover no-repeat` : pick.css;
 
   return (
-    <div className="wp" aria-hidden="true">
+    <div className="wp" aria-hidden="true" style={{ zIndex: layer }}>
       <style>{CSS}</style>
       <div className="wp-img" style={{ background: bg }} />
       <div className="wp-dim" style={{ opacity: overlay }} />
