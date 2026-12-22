@@ -15,7 +15,7 @@ const SECTIONS = [
   {
     key: "navLinks",
     title: "Menu bar buttons",
-    help: "Every button in the top bar and in the “More” list. Link can be a page on this site (/diary, /music, /p/our-story…) or a full https:// link, which opens in a new tab. Pages that exist: /, /chat, /diary, /music, /memories, /capsules, /period, /books, /his-diary, /letters, /memes, /bucket, /wishlist, /streak. Use “Move up/down” to change the order.",
+    help: "Every button in the top bar and in the “More” list. Link can be a page on this site (/diary, /music, /p/our-story…) or a full https:// link, which opens in a new tab. Pages that exist: /, /chat, /diary, /music, /memories, /capsules, /period, /books, /his-diary, /letters, /memes, /bucket, /wishlist, /streak, /daily. Use “Move up/down” to change the order.",
     blank: () => ({ label: "", to: "", icon: "Heart", area: "main", show: "yes" }),
     fields: [
       { name: "label", label: "Button name", placeholder: "Our story" },
@@ -23,6 +23,17 @@ const SECTIONS = [
       { name: "icon", label: "Icon", type: "select", options: ICONS },
       { name: "area", label: "Where", type: "select", options: ["main", "more"] },
       { name: "show", label: "Show it", type: "select", options: YES_NO },
+    ],
+  },
+  {
+    key: "dailyTasks",
+    title: "Daily tasks",
+    help: "The checklist on the Daily page. It starts fresh every midnight, and each of you ticks your own. Add whatever you like: Breakfast, Drink water, Call me, Study 1 hour… “When” decides the group it appears in. Use the note for details, like what to eat or how much.",
+    blank: () => ({ id: uid(), title: "", time: "Morning", note: "" }),
+    fields: [
+      { name: "title", label: "Task", placeholder: "Breakfast 🍳" },
+      { name: "time", label: "When", type: "select", options: ["Morning", "Afternoon", "Evening", "Night", "Anytime"] },
+      { name: "note", label: "Details (optional)", type: "textarea" },
     ],
   },
   {
@@ -69,17 +80,21 @@ const SECTIONS = [
   {
     key: "siteConfig",
     title: "Names, wording and switches",
-    help: "Small texts used across the site, and on/off switches for the blocks on her home page. A block with no rows in its list above is hidden anyway.",
+    help: "Small texts used across the site, and on/off switches for the blocks on her home page. A block with no rows in its list above is hidden anyway. Photo streak rule: “either” means a photo from either of you keeps it going, “both” means you both must upload that day, “her” means only her photo counts.",
     object: true,
     fields: [
       { group: "Names" },
       { name: "herName", label: "Her name (greetings)", placeholder: "Mina" },
+      { name: "hisName", label: "Your name (shown to her)", placeholder: "Ankit" },
       { name: "logoText", label: "Site name in the top bar", placeholder: "OURCHITCHAT" },
       { name: "birthday", label: "Her birthday, month-day (MM-DD)", placeholder: "01-30" },
       { group: "Login page" },
       { name: "loginTitle", label: "Headline", placeholder: "Hey, you." },
       { name: "loginSubtitle", label: "Sub-line", placeholder: "Answer these, and the door opens." },
       { name: "buttonText", label: "Button", placeholder: "Come in" },
+      { group: "Daily page" },
+      { name: "streakRule", label: "What keeps the photo streak going", type: "select", options: ["either", "both", "her"] },
+      { name: "showDailyTasks", label: "Show the daily task list", type: "select", options: YES_NO },
       { group: "Wallpaper" },
       { name: "wallpaperMode", label: "Which wallpaper", type: "select", options: ["random", "first"] },
       { name: "overlay", label: "Darkness over the wallpaper (0 to 0.85)", type: "number", step: 0.05, min: 0, max: 0.85, placeholder: "0.35" },

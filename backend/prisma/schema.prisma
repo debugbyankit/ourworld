@@ -410,3 +410,26 @@ model SiteContent {
   value     Json
   updatedAt DateTime @updatedAt
 }
+
+model DailyPhoto {
+  id        String   @id @default(cuid())
+  day       String
+  role      String
+  caption   String?
+  image     Bytes
+  thumb     Bytes
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([day, role])
+}
+
+model DailyTick {
+  id        String   @id @default(cuid())
+  day       String
+  taskId    String
+  role      String
+  createdAt DateTime @default(now())
+
+  @@unique([day, taskId, role])
+}

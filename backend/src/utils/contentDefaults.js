@@ -3,6 +3,7 @@
 export const DEFAULTS = {
   siteConfig: {
     herName: "Mina",
+    hisName: "Ankit",
     logoText: "OURCHITCHAT",
     birthday: "01-30",
     loginTitle: "Hey, you.",
@@ -22,6 +23,8 @@ export const DEFAULTS = {
     scratchTitle: "Scratch your love coupon 🎟️",
     scratchNote: "Screenshot your prize and send it to me 💕",
     showScratch: "yes",
+    streakRule: "either",
+    showDailyTasks: "yes",
   },
 
   navLinks: [
@@ -29,6 +32,7 @@ export const DEFAULTS = {
     { label: "Chat", to: "/chat", icon: "MessageCircle", area: "main", show: "yes" },
     { label: "Diary", to: "/diary", icon: "NotebookPen", area: "main", show: "yes" },
     { label: "Music", to: "/music", icon: "Music2", area: "main", show: "yes" },
+    { label: "Daily", to: "/daily", icon: "Flame", area: "main", show: "yes" },
     { label: "Memories", to: "/memories", icon: "Camera", area: "more", show: "yes" },
     { label: "Capsules", to: "/capsules", icon: "Gift", area: "more", show: "yes" },
     { label: "Cycle", to: "/period", icon: "Activity", area: "more", show: "yes" },
@@ -80,6 +84,12 @@ export const DEFAULTS = {
     { text: "You won a 1 hour video date 💻" },
     { text: "You won a handwritten letter, sent as a photo 💌" },
     { text: "You won an Uno rematch, and I'll let you win 🃏" },
+  ],
+
+  dailyTasks: [
+    { id: "breakfast", title: "Breakfast 🍳", time: "Morning", note: "" },
+    { id: "lunch", title: "Lunch 🍱", time: "Afternoon", note: "" },
+    { id: "dinner", title: "Dinner 🍽️", time: "Evening", note: "" },
   ],
 
   wallpapers: [],

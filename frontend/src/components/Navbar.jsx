@@ -23,6 +23,7 @@ const DEFAULT_LINKS = [
   { to: "/chat", icon: "MessageCircle", label: "Chat", area: "main" },
   { to: "/diary", icon: "NotebookPen", label: "Diary", area: "main" },
   { to: "/music", icon: "Music2", label: "Music", area: "main" },
+  { to: "/daily", icon: "Flame", label: "Daily", area: "main" },
   { to: "/memories", icon: "Camera", label: "Memories", area: "more" },
   { to: "/capsules", icon: "Gift", label: "Capsules", area: "more" },
   { to: "/period", icon: "Activity", label: "Cycle", area: "more" },

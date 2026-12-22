@@ -18,7 +18,11 @@ const SCHEMA = {
   scratchPrizes: ["text"],
   wallpapers: ["label", "url"],
   customPages: ["slug", "title", "body", "image"],
+  dailyTasks: ["id", "title", "time", "note"],
 };
+const TIMES = ["Morning", "Afternoon", "Evening", "Night", "Anytime"];
+// Fields that have a pre-filled value, so a row where only these are set still counts as blank
+const PREFILLED = { navLinks: ["icon", "area", "show"], dailyTasks: ["id", "time"] };
 const LIST_KEYS = ["loginQuestions", ...Object.keys(SCHEMA)];
 const OBJECT_KEYS = ["siteConfig"];
 
@@ -47,7 +51,8 @@ function validate(key, value) {
     const n = Number(value.overlay);
     out.overlay = Number.isFinite(n) && value.overlay !== "" && value.overlay != null ? Math.min(0.85, Math.max(0, n)) : base.overlay;
     if (!["random", "first"].includes(out.wallpaperMode)) out.wallpaperMode = "random";
-    for (const k of ["showMood", "showOpenWhen", "showSpin", "showScratch"]) out[k] = out[k] === "no" ? "no" : "yes";
+    if (!["either", "both", "her"].includes(out.streakRule)) out.streakRule = base.streakRule;
+    for (const k of ["showMood", "showOpenWhen", "showSpin", "showScratch", "showDailyTasks"]) out[k] = out[k] === "no" ? "no" : "yes";
     if (!/^\d{1,2}-\d{1,2}$/.test(out.birthday)) out.birthday = base.birthday;
     return { value: out };
   }
@@ -55,9 +60,10 @@ function validate(key, value) {
   const fields = SCHEMA[key];
   const rows = value
     .map((r) => Object.fromEntries(fields.map((f) => [f, text(r?.[f], f === "body" || f === "text" ? 8000 : 500)])))
-    .filter((r) => fields.some((f) => r[f])); // rows left completely blank are dropped
+    .filter((r) => fields.some((f) => r[f] && !(PREFILLED[key] || []).includes(f))); // rows left blank are dropped
 
   const seen = new Set();
+  const seenIds = new Set();
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     const at = `Row ${i + 1}`;
@@ -80,6 +86,11 @@ function validate(key, value) {
       seen.add(r.slug);
       if (!r.title) return { error: `${at}: the page needs a title` };
       if (r.image && !okImage(r.image)) return { error: `${at}: the image link must start with https://` };
+    } else if (key === "dailyTasks") {
+      if (!r.title) return { error: `${at}: the task needs a name` };
+      if (!/^[a-zA-Z0-9_-]{1,40}$/.test(r.id) || seenIds.has(r.id)) r.id = "t" + Math.random().toString(36).slice(2, 9);
+      seenIds.add(r.id);
+      if (!TIMES.includes(r.time)) r.time = "Anytime";
     } else if (!r.text) {
       return { error: `${at}: can't be empty` };
     }
