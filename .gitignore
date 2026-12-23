@@ -25,3 +25,7 @@ Thumbs.db
 
 # Prisma
 **/.prisma/
+
+.backup-before-update/
+ourworld-update*/
+ourworld-fix-lockout/
