@@ -14,9 +14,11 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401) {
+    const url = String(err.config?.url || "");
+    const isLoginAttempt = /\/auth\/(admin|girlfriend|sso)\/?$/.test(url);
+    if (err.response?.status === 401 && !isLoginAttempt) {
       localStorage.removeItem("token");
-      window.location.href = "/login";
+      window.location.href = window.location.pathname.startsWith("/admin") ? "/admin/login" : "/login";
     }
     return Promise.reject(err);
   }
