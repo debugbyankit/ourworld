@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -63,7 +63,8 @@ function ProtectedRoute({ children, role }) {
 }
 
 function AppRoutes() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const { pathname } = useLocation();
   const { siteVisible, visibilityChecked } = useTheme();
   const { settings } = useTheme();
   const [animDismissed, setAnimDismissed] = useState(
@@ -73,6 +74,21 @@ function AppRoutes() {
 
   // "Open Our World" from NotesHub arrives here (checked before any of the pages below)
   if (window.location.pathname === "/sso") return <SsoPage />;
+
+  // Admin pages are never hidden behind the birthday, decision, "site closed" or other
+  // full-screen modes, so switching one of them on can't lock you out.
+  if (pathname.startsWith("/admin")) {
+    if (authLoading) return null;
+    const isAdmin = user?.role === "admin";
+    return (
+      <Routes>
+        <Route path="/admin/login" element={isAdmin ? <Navigate to="/admin" /> : <AdminLogin />} />
+        <Route path="/admin/content" element={isAdmin ? <AdminContent /> : <Navigate to="/admin/login" />} />
+        <Route path="/admin" element={isAdmin ? <AdminDashboard /> : <Navigate to="/admin/login" />} />
+        <Route path="*" element={<Navigate to="/admin" />} />
+      </Routes>
+    );
+  }
 
   // Show animation if admin toggled it on AND she hasn't seen it this session
   const showAnimation =
